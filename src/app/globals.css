@@ -1,1 +1,80 @@
 @import "tailwindcss";
+
+/* Font variables come from next/font in layout.tsx. */
+@theme inline {
+    --font-sans: var(--font-inter-sans);
+    --font-geist: var(--font-geist-sans);
+}
+
+/*
+ * Colour tokens.
+ * Shared names have the same hex in every flow.
+ * Values with "landing-" prefix are used in the landing page.
+ * Values with "auth-" prefix are used in the authentication flow.
+ */
+@theme {
+    --color-ink: #353241;
+    --color-ink-strong: #18171d;
+    --color-ink-digit: #17171c;
+    --color-muted: #5f5f69;
+    --color-subtle: #6c6c77;
+    --color-border: #e2e0e6;
+    --color-divider: #f0eeeb;
+
+    --color-landing-page: #fafafa;
+    --color-landing-header: #f5f5f5;
+    --color-landing-logo: #bfbfbf;
+    --color-landing-headline: #333333;
+    --color-landing-text: #737373;
+    --color-landing-eyebrow: #8c8c8c;
+    --color-landing-button: #4d4d4d;
+    --color-landing-button-border: #b3b3b3;
+    --color-landing-cta: #1e1e1e;
+    --color-landing-placeholder: #d9d9d9;
+
+    --color-auth-surface-warm: #f1f0ec;
+    --color-auth-surface-social: #fafaf8;
+    --color-auth-disabled-bg: #e5e5e8;
+    --color-auth-disabled-text: #a6a6ad;
+    --color-auth-error: #db332e;
+    --color-auth-error-photo-ring: #e5484d;
+    --color-auth-error-photo-text: #9c2226;
+    --color-auth-chip: #f2f2f5;
+    --color-auth-chip-label: #73737a;
+    --color-auth-avatar: #d9d9d9;
+    --color-auth-avatar-icon: #808080;
+    --color-auth-accent: #592eff;
+    --color-auth-button-grey: #8a8a94;
+    --color-auth-logo-light: #fafafa;
+    --color-auth-logo-dark: #ebebeb;
+}
+
+/* The page behind an open modal must not scroll. */
+html:has(dialog[open]) {
+    overflow: hidden;
+}
+
+/* Zoom slider in the crop modal: 4px track, 18px round thumb. */
+.zoom-slider {
+    appearance: none;
+    height: 4px;
+    border-radius: 9999px;
+    background: var(--color-border);
+    cursor: pointer;
+}
+
+.zoom-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: var(--color-auth-avatar);
+}
+
+.zoom-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border: none;
+    border-radius: 9999px;
+    background: var(--color-auth-avatar);
+}
