@@ -36,7 +36,6 @@ export default function OtpInput({ digits, hasError, describedBy, onChange }: Ot
 
     function focusBox({ index }: { index: number }) {
         const boundedIndex = Math.min(Math.max(index, 0), OTP_LENGTH - 1);
-
         inputRefs.current[boundedIndex]?.focus();
     }
 
@@ -61,14 +60,12 @@ export default function OtpInput({ digits, hasError, describedBy, onChange }: Ot
         if (event.key === "ArrowLeft") {
             event.preventDefault();
             focusBox({ index: index - 1 });
-
             return;
         }
 
         if (event.key === "ArrowRight") {
             event.preventDefault();
             focusBox({ index: index + 1 });
-
             return;
         }
 
@@ -77,13 +74,11 @@ export default function OtpInput({ digits, hasError, describedBy, onChange }: Ot
         }
 
         event.preventDefault();
-
         const nextDigits = [...digits];
 
         if (digits[index] !== "") {
             nextDigits[index] = "";
             onChange(nextDigits);
-
             return;
         }
 
@@ -101,7 +96,7 @@ export default function OtpInput({ digits, hasError, describedBy, onChange }: Ot
             role="group"
             aria-label="Verification code"
             aria-describedby={describedBy}
-            className="mt-6 grid grid-cols-6 gap-2 sm:gap-6">
+            className="grid grid-cols-6 gap-6">
             {digits.map((digit, index) => {
                 return (
                     <input
@@ -128,7 +123,7 @@ export default function OtpInput({ digits, hasError, describedBy, onChange }: Ot
                         onFocus={(event) => {
                             event.target.select();
                         }}
-                        className={`h-14 w-full rounded-md border bg-white text-center text-2xl outline-none ${stateClassName}`}
+                        className={`h-14 w-14 rounded-lg border bg-white text-center text-2xl outline-none ${stateClassName}`}
                     />
                 );
             })}

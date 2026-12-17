@@ -35,6 +35,7 @@
     --color-landing-cta: #1e1e1e;
     --color-landing-placeholder: #d9d9d9;
 
+    --color-auth-sign-in: #000100;
     --color-auth-surface-warm: #f1f0ec;
     --color-auth-surface-social: #fafaf8;
     --color-auth-disabled-bg: #e5e5e8;
@@ -120,7 +121,8 @@
 
     --border-width-medium: 1.5px;
 
-    --backdrop-blur-auth: 6px;
+    --backdrop-blur-auth-low: 4px;
+    --backdrop-blur-auth-high: 18.6px;
 
     --grid-template-columns-auth-photo-actions: 1fr 206px;
 

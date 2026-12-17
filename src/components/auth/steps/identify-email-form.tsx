@@ -43,8 +43,9 @@ export default function EmailForm({ isHidden, defaultEmail, modeSwitch, onEmailC
         <form
             hidden={isHidden}
             noValidate
-            onSubmit={handleSubmit(submitEmail)}>
-            <div className="mt-6 flex items-center justify-between gap-4">
+            onSubmit={handleSubmit(submitEmail)}
+            className="flex flex-col gap-6">
+            <div className="flex items-center justify-between gap-4">
                 <label
                     htmlFor="identify-email"
                     className="text-base leading-6 font-semibold text-ink">
@@ -60,7 +61,6 @@ export default function EmailForm({ isHidden, defaultEmail, modeSwitch, onEmailC
                 data-autofocus
                 hasError={errorMessage !== undefined}
                 aria-describedby={errorMessage === undefined ? undefined : ERROR_ID}
-                className="mt-6"
                 {...register("email", {
                     onChange: () => {
                         clearErrors("email");
@@ -71,13 +71,11 @@ export default function EmailForm({ isHidden, defaultEmail, modeSwitch, onEmailC
                 <ErrorMessage
                     id={ERROR_ID}
                     message={errorMessage}
-                    className="mt-5"
                 />
             )}
             <PrimaryButton
                 disabled={email.trim() === ""}
-                isLoading={isSubmitting}
-                className="mt-6">
+                isLoading={isSubmitting}>
                 Continue with Email
             </PrimaryButton>
         </form>

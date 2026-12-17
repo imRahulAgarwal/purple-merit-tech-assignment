@@ -65,12 +65,10 @@ export default function OtpStep({ phoneDigits, onBack, onVerified }: OtpStepProp
         setIsVerifying(true);
 
         const { isCodeCorrect, hasAccount } = await verifyOtp({ phoneDigits, code: digits.join("") });
-
         setIsVerifying(false);
 
         if (isCodeCorrect === false) {
             setHasError(true);
-
             return;
         }
 
@@ -80,56 +78,57 @@ export default function OtpStep({ phoneDigits, onBack, onVerified }: OtpStepProp
     return (
         <AuthCard
             size="auth"
-            className="p-6 sm:p-12">
+            className="p-12">
             <BackButton onClick={onBack} />
-            <StepHeading
-                id="auth-dialog-title"
-                title="Enter verification code"
-                description={
-                    <>
-                        We sent a 6-digit code to{" "}
-                        <span className="whitespace-nowrap">{formatPhoneWithCountryCode({ phoneDigits })}.</span>
-                    </>
-                }
-            />
-            <form
-                noValidate
-                onSubmit={submitCode}>
-                <OtpInput
-                    digits={digits}
-                    hasError={hasError}
-                    describedBy={hasError ? ERROR_ID : undefined}
-                    onChange={changeDigits}
+            <div className="flex flex-col gap-6">
+                <StepHeading
+                    id="auth-dialog-title"
+                    title="Enter verification code"
+                    description={
+                        <>
+                            We sent a 6-digit code to{" "}
+                            <span className="whitespace-nowrap">{formatPhoneWithCountryCode({ phoneDigits })}.</span>
+                        </>
+                    }
                 />
-                {hasError && (
-                    <ErrorMessage
-                        id={ERROR_ID}
-                        message={AUTH_MESSAGES.otpMismatch}
-                        className="mt-5"
+                <form
+                    noValidate
+                    onSubmit={submitCode}
+                    className="flex flex-col gap-6">
+                    <OtpInput
+                        digits={digits}
+                        hasError={hasError}
+                        describedBy={hasError ? ERROR_ID : undefined}
+                        onChange={changeDigits}
                     />
-                )}
-                <p className="mt-5 text-center text-sm leading-5 text-muted">
-                    Didn&apos;t get a code?{" "}
-                    {secondsLeft > 0 ? (
-                        <span className="font-medium text-ink">
-                            Resend in {formatCountdown({ seconds: secondsLeft })}
-                        </span>
-                    ) : (
-                        <button
-                            type="button"
-                            onClick={resendCode}
-                            className="cursor-pointer font-medium text-ink">
-                            Resend code
-                        </button>
+                    {hasError && (
+                        <ErrorMessage
+                            id={ERROR_ID}
+                            message={AUTH_MESSAGES.otpMismatch}
+                        />
                     )}
-                </p>
-                <PrimaryButton
-                    disabled={isCodeComplete === false}
-                    isLoading={isVerifying}
-                    className="mt-6">
-                    Verify
-                </PrimaryButton>
-            </form>
+                    <p className="text-center text-sm leading-5 text-muted">
+                        Didn&apos;t get a code?{" "}
+                        {secondsLeft > 0 ? (
+                            <span className="font-medium text-ink">
+                                Resend in {formatCountdown({ seconds: secondsLeft })}
+                            </span>
+                        ) : (
+                            <button
+                                type="button"
+                                onClick={resendCode}
+                                className="cursor-pointer font-medium text-ink">
+                                Resend code
+                            </button>
+                        )}
+                    </p>
+                    <PrimaryButton
+                        disabled={isCodeComplete === false}
+                        isLoading={isVerifying}>
+                        Verify
+                    </PrimaryButton>
+                </form>
+            </div>
         </AuthCard>
     );
 }

@@ -26,10 +26,10 @@ type AuthModalProps = {
 
 /*
  * Overlay strengths from the design: the identify step washes the page with ~80% white and
- * no blur; every later step uses ~50% white with a blur.
+ * with a low blur; every later step uses ~50% white with a high blur.
  */
-const LIGHT_BACKDROP_CLASS_NAME = "backdrop:bg-white/80";
-const BLURRED_BACKDROP_CLASS_NAME = "backdrop:bg-white/50 backdrop:backdrop-blur-auth";
+const LIGHT_BACKDROP_CLASS_NAME = "backdrop:bg-white/80 backdrop:backdrop-blur-auth-low";
+const BLURRED_BACKDROP_CLASS_NAME = "backdrop:bg-white/50 backdrop:backdrop-blur-auth-high";
 
 /*
  * The design does not centre the cards. Each step has a fixed card top on a 960px-tall screen,

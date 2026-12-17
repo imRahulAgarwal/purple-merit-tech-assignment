@@ -1,30 +1,26 @@
 export default function LandingHero() {
     return (
-        <main className="flex flex-col items-center px-4 py-24 text-center">
-            <p className="text-xs leading-4 tracking-landing-eyebrow text-landing-eyebrow uppercase">
-                Placeholder eyebrow text
-            </p>
-            <h1 className="mt-4 max-w-170 text-5xl leading-tight font-bold text-landing-headline">
-                Lo-Fi Dummy Headline Goes Here
-            </h1>
-            <p className="mt-5 max-w-170 text-lg leading-tight text-landing-text">
+        <main className="flex flex-col items-center gap-5 px-6 py-24 text-center">
+            <p className="text-xs text-landing-eyebrow uppercase">Placeholder eyebrow text</p>
+            <h1 className="text-center text-5xl font-bold text-landing-headline">Lo-Fi Dummy Headline Goes Here</h1>
+            <p className="max-w-140 text-lg text-landing-text">
                 Placeholder supporting copy for the dummy landing page. This text stands in for real messaging until
                 content is finalized.
             </p>
-            <div className="mt-4 flex items-center gap-3">
+            <div className="flex h-10.75 items-center gap-3">
                 <button
                     type="button"
-                    className="h-10 w-32 rounded bg-landing-button text-base text-white">
+                    className="rounded bg-landing-button px-6 py-3 text-sm text-white">
                     Get Started
                 </button>
                 <button
                     type="button"
-                    className="h-11 w-32 rounded border border-landing-button-border bg-white text-base text-landing-button">
+                    className="rounded border border-landing-button-border bg-white px-6 py-3 text-sm text-landing-button">
                     Learn More
                 </button>
             </div>
-            <div className="mt-5 flex h-125 w-full max-w-250 items-center justify-center bg-landing-placeholder">
-                <span className="text-caption text-landing-eyebrow uppercase">Image placeholder</span>
+            <div className="flex h-125 w-full max-w-250 items-center justify-center bg-landing-placeholder">
+                <span className="text-sm text-landing-eyebrow uppercase">Image placeholder</span>
             </div>
         </main>
     );

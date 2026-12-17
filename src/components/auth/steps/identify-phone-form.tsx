@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm, useWatch } from "react-hook-form";
-
 import ErrorMessage from "@/components/auth/error-message";
 import PrimaryButton from "@/components/auth/primary-button";
 import TextInput from "@/components/auth/text-input";
@@ -26,7 +25,6 @@ const ERROR_ID = "identify-phone-error";
  */
 function getDigitsFromInput({ value }: { value: string }) {
     const valueWithoutCode = value.startsWith(PHONE_COUNTRY_CODE) ? value.slice(PHONE_COUNTRY_CODE.length) : value;
-
     return getPhoneDigits({ value: valueWithoutCode });
 }
 
@@ -41,12 +39,12 @@ export default function PhoneForm({ isHidden, defaultPhoneDigits, modeSwitch, on
         defaultValues: { phoneDigits: defaultPhoneDigits },
         reValidateMode: "onSubmit",
     });
+
     const phoneDigits = useWatch({ control, name: "phoneDigits" });
     const errorMessage = errors.phoneDigits?.message;
 
     async function submitPhone(values: PhoneFormValues) {
         await sendOtp({ phoneDigits: values.phoneDigits });
-
         onOtpSent({ phoneDigits: values.phoneDigits });
     }
 
@@ -54,8 +52,9 @@ export default function PhoneForm({ isHidden, defaultPhoneDigits, modeSwitch, on
         <form
             hidden={isHidden}
             noValidate
-            onSubmit={handleSubmit(submitPhone)}>
-            <div className="mt-6 flex items-center justify-between gap-4">
+            onSubmit={handleSubmit(submitPhone)}
+            className="flex flex-col gap-6">
+            <div className="flex items-center justify-between">
                 <label
                     htmlFor="identify-phone"
                     className="text-base leading-6 font-semibold text-ink">
@@ -79,7 +78,6 @@ export default function PhoneForm({ isHidden, defaultPhoneDigits, modeSwitch, on
                             data-autofocus
                             hasError={errorMessage !== undefined}
                             aria-describedby={errorMessage === undefined ? undefined : ERROR_ID}
-                            className="mt-6"
                             value={field.value === "" ? "" : formatPhoneWithCountryCode({ phoneDigits: field.value })}
                             onBlur={field.onBlur}
                             onChange={(event) => {
@@ -94,13 +92,12 @@ export default function PhoneForm({ isHidden, defaultPhoneDigits, modeSwitch, on
                 <ErrorMessage
                     id={ERROR_ID}
                     message={errorMessage}
-                    className="mt-5"
+                    className=""
                 />
             )}
             <PrimaryButton
                 disabled={phoneDigits.length < PHONE_DIGIT_COUNT}
-                isLoading={isSubmitting}
-                className="mt-6">
+                isLoading={isSubmitting}>
                 Send Code
             </PrimaryButton>
         </form>

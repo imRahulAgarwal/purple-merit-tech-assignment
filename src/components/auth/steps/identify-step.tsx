@@ -35,17 +35,19 @@ export default function IdentifyStep({
 
     return (
         <AuthCard size="auth">
-            <div className="px-6 pt-12 pb-8 sm:px-12">
+            <div className="flex flex-col gap-6 px-12 pt-12 pb-8">
                 <div
                     aria-hidden="true"
                     className="auth-logo-pattern mx-auto size-18 rounded-full"
                 />
-                <h2
-                    id="auth-dialog-title"
-                    className="mt-6 text-center text-xl leading-7 font-semibold text-ink">
-                    Welcome to Creators.app
-                </h2>
-                <p className="mt-1 text-center text-base leading-6 text-muted">Please sign in or sign up below.</p>
+                <div>
+                    <h2
+                        id="auth-dialog-title"
+                        className="text-center text-xl leading-7 font-semibold text-ink">
+                        Welcome to Creators.app
+                    </h2>
+                    <p className="mt-1 text-center text-base leading-6 text-muted">Please sign in or sign up below.</p>
+                </div>
                 {/* Both forms stay mounted (one is hidden) so each keeps what the user typed when switching modes. */}
                 <div>
                     <EmailForm
@@ -55,7 +57,7 @@ export default function IdentifyStep({
                         modeSwitch={
                             <ModeSwitchButton
                                 label="Use Mobile Number"
-                                icon={<Smartphone className="size-3.5" />}
+                                icon={<Smartphone className="size-4" />}
                                 onClick={switchMode}
                             />
                         }
@@ -67,7 +69,7 @@ export default function IdentifyStep({
                         modeSwitch={
                             <ModeSwitchButton
                                 label="Use Email"
-                                icon={<Mail className="size-3.5" />}
+                                icon={<Mail className="size-4" />}
                                 onClick={switchMode}
                             />
                         }
@@ -77,7 +79,7 @@ export default function IdentifyStep({
             {/* In mobile mode the design keeps only the divider line at the bottom of the card. */}
             <div className="border-t border-divider">
                 {mode === "email" && (
-                    <div className="flex flex-col gap-3 px-6 pt-8 pb-12 sm:px-12">
+                    <div className="flex flex-col gap-3 px-12 pt-8 pb-12">
                         <SocialButton
                             label="Sign in with Google"
                             icon={<GoogleIcon className="size-5" />}
@@ -110,7 +112,7 @@ function ModeSwitchButton({ label, icon, onClick }: ModeSwitchButtonProps) {
         <button
             type="button"
             onClick={onClick}
-            className="flex cursor-pointer items-center gap-2 text-base leading-6 font-medium text-muted">
+            className="flex cursor-pointer items-center gap-1.5 text-base leading-6 font-semibold text-muted">
             {icon}
             {label}
         </button>
@@ -128,7 +130,7 @@ function SocialButton({ label, icon, onClick }: SocialButtonProps) {
         <button
             type="button"
             onClick={onClick}
-            className="flex h-10 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-border bg-auth-surface-social text-base font-medium text-ink">
+            className="flex h-10.5 w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-border bg-auth-surface-social text-base font-semibold text-ink">
             {icon}
             {label}
         </button>
