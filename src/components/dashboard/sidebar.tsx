@@ -31,7 +31,7 @@ export default function Sidebar() {
             <a
                 href="#"
                 className="mt-3.5 flex h-14 items-center gap-3 rounded-xl border border-border bg-white px-3">
-                <span className="flex size-8 items-center justify-center rounded-full bg-avatar-dark text-[13px] font-medium text-white">
+                <span className="flex size-8 items-center justify-center rounded-full bg-avatar-dark text-caption font-medium text-white">
                     {DASHBOARD_USER.websiteInitials}
                 </span>
                 <span className="flex-1 text-sm text-ink">{DASHBOARD_USER.websiteUrl}</span>
@@ -69,14 +69,14 @@ export default function Sidebar() {
             <button
                 type="button"
                 className="mt-auto flex h-16 shrink-0 items-center gap-2.5 rounded-xl border border-border bg-white px-3 text-left">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-avatar-dark text-[13px] font-medium text-white">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-avatar-dark text-caption font-medium text-white">
                     {DASHBOARD_USER.accountInitials}
                 </span>
                 <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[15px] leading-5 font-medium text-ink">
+                    <span className="block truncate text-body leading-5 font-medium text-ink">
                         {DASHBOARD_USER.accountName}
                     </span>
-                    <span className="block overflow-hidden text-[13px] leading-5 whitespace-nowrap text-subtle">
+                    <span className="block overflow-hidden text-caption leading-5 whitespace-nowrap text-subtle">
                         {DASHBOARD_USER.accountEmail}
                     </span>
                 </span>

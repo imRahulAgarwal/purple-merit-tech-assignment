@@ -29,21 +29,19 @@ type AuthModalProps = {
  * no blur; every later step uses ~50% white with a blur.
  */
 const LIGHT_BACKDROP_CLASS_NAME = "backdrop:bg-white/80";
-const BLURRED_BACKDROP_CLASS_NAME = "backdrop:bg-white/50 backdrop:backdrop-blur-[6px]";
+const BLURRED_BACKDROP_CLASS_NAME = "backdrop:bg-white/50 backdrop:backdrop-blur-auth";
 
 /*
  * The design does not centre the cards. Each step has a fixed card top on a 960px-tall screen,
- * and error rows grow the card downward from it. Each value is written out
- * as "50dvh - (480 - top)" so the layout keeps the design's position on a 960px-tall viewport
- * and stays roughly centred on others.
+ * and error rows grow the card downward from it. The values are the "auth-top-" tokens in globals.css.
  */
 const CARD_TOP_CLASS_NAMES = {
-    identifyEmail: "pt-[max(16px,calc(50dvh-305px))]",
-    identifyMobile: "pt-[max(16px,calc(50dvh-218px))]",
-    password: "pt-[max(16px,calc(50dvh-229px))]",
-    createPassword: "pt-[max(16px,calc(50dvh-213px))]",
-    otp: "pt-[max(16px,calc(50dvh-193px))]",
-    profile: "pt-[max(16px,calc(50dvh-258px))]",
+    identifyEmail: "pt-auth-top-identify-email",
+    identifyMobile: "pt-auth-top-identify-mobile",
+    password: "pt-auth-top-password",
+    createPassword: "pt-auth-top-create-password",
+    otp: "pt-auth-top-otp",
+    profile: "pt-auth-top-profile",
 };
 
 function getLayoutClassName({ state }: { state: AuthFlowState }) {

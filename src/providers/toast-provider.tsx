@@ -71,7 +71,7 @@ export default function ToastProvider({ children }: { children: React.ReactNode 
                 popover="manual"
                 role="status"
                 aria-live="polite"
-                className="inset-auto bottom-6 left-1/2 m-0 -translate-x-1/2 rounded-lg border-0 bg-ink-strong px-4 py-3 font-geist text-sm text-white shadow-[0_8px_24px_rgba(24,23,29,0.18)]">
+                className="inset-auto bottom-6 left-1/2 m-0 -translate-x-1/2 rounded-lg border-0 bg-ink-strong px-4 py-3 font-geist text-sm text-white shadow-toast">
                 {message}
             </div>
         </ToastContext.Provider>

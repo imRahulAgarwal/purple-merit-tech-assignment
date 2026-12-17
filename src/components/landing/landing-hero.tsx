@@ -1,7 +1,9 @@
 export default function LandingHero() {
     return (
         <main className="flex flex-col items-center px-4 py-24 text-center">
-            <p className="text-xs leading-4 tracking-[1px] text-landing-eyebrow uppercase">Placeholder eyebrow text</p>
+            <p className="text-xs leading-4 tracking-landing-eyebrow text-landing-eyebrow uppercase">
+                Placeholder eyebrow text
+            </p>
             <h1 className="mt-4 max-w-170 text-5xl leading-tight font-bold text-landing-headline">
                 Lo-Fi Dummy Headline Goes Here
             </h1>
@@ -22,7 +24,7 @@ export default function LandingHero() {
                 </button>
             </div>
             <div className="mt-5 flex h-125 w-full max-w-250 items-center justify-center bg-landing-placeholder">
-                <span className="text-[13px] text-landing-eyebrow uppercase">Image placeholder</span>
+                <span className="text-caption text-landing-eyebrow uppercase">Image placeholder</span>
             </div>
         </main>
     );

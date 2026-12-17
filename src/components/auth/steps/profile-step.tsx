@@ -102,7 +102,7 @@ export default function ProfileStep({ onCompleted }: { onCompleted: () => void }
                 className="px-6 py-12 sm:px-10">
                 <h2
                     id="auth-dialog-title"
-                    className="text-center text-[28px] leading-9 font-bold text-ink">
+                    className="text-center text-page-title leading-9 font-bold text-ink">
                     Complete your profile
                 </h2>
                 <p className="mt-6 text-center text-sm leading-5 text-muted">This is how fans will see you.</p>

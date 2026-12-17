@@ -88,6 +88,54 @@
 
     --shadow-pop: 0 8px 24px rgb(24 23 29 / 0.12);
     --shadow-modal: 0 24px 48px rgb(24 23 29 / 0.18);
+    --shadow-toast: 0 8px 24px rgb(24 23 29 / 0.18);
+    --shadow-auth-card: 0 8px 24px rgb(24 23 29 / 0.08);
+    --shadow-auth-photo: 0 12px 40px rgb(24 23 29 / 0.18);
+}
+
+/*
+ * Sizes from the design that Tailwind's scale does not have.
+ * ESLint blocks arbitrary values such as text-[13px], so add a token here instead.
+ */
+@theme {
+    --text-nano: 9px;
+    --text-tiny: 11px;
+    --text-caption: 13px;
+    --text-body: 15px;
+    --text-title: 22px;
+    --text-page-title: 28px;
+    --text-display: 40px;
+
+    --tracking-display: -0.5px;
+    --tracking-heading: -0.3px;
+    --tracking-landing-eyebrow: 1px;
+
+    --leading-auth-photo: 1.2;
+
+    --radius-control: 10px;
+    --radius-hero-card: 14px;
+
+    --backdrop-blur-auth: 6px;
+
+    --grid-template-columns-auth-photo-actions: 1fr 206px;
+
+    /*
+     * Top of each auth card, written as "50dvh - (480 - top)". This keeps the design's position on a
+     * 960px-tall viewport and stays roughly centred on others.
+     */
+    --spacing-auth-top-identify-email: max(16px, calc(50dvh - 305px));
+    --spacing-auth-top-identify-mobile: max(16px, calc(50dvh - 218px));
+    --spacing-auth-top-password: max(16px, calc(50dvh - 229px));
+    --spacing-auth-top-create-password: max(16px, calc(50dvh - 213px));
+    --spacing-auth-top-otp: max(16px, calc(50dvh - 193px));
+    --spacing-auth-top-profile: max(16px, calc(50dvh - 258px));
+    --spacing-auth-top-photo: max(16px, calc(50dvh - 320px));
+}
+
+/* Checkerboard used as the placeholder logo on the sign-in card. */
+.auth-logo-pattern {
+    background-image: repeating-conic-gradient(var(--color-auth-logo-dark) 0 25%, var(--color-auth-logo-light) 0 50%);
+    background-size: 9px 9px;
 }
 
 /*

@@ -28,7 +28,7 @@ export default function UploadFailedDialog({ isOpen, isRetrying, onCancel, onRet
                 </div>
                 <p className="mt-3 text-base font-medium text-ink">Upload failed</p>
             </div>
-            <div className="mt-5 grid grid-cols-[1fr_206px] gap-3">
+            <div className="mt-5 grid grid-cols-auth-photo-actions gap-3">
                 <button
                     type="button"
                     onClick={onCancel}

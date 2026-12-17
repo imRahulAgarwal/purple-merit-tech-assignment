@@ -89,7 +89,7 @@ export default function CropPhotoDialog({ isOpen, imageSrc, isSaving, onCancel, 
                     className="size-4 shrink-0 text-ink"
                 />
             </div>
-            <div className="mt-5 grid grid-cols-[1fr_206px] gap-3">
+            <div className="mt-5 grid grid-cols-auth-photo-actions gap-3">
                 <button
                     type="button"
                     onClick={onCancel}

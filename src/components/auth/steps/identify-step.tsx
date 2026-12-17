@@ -38,7 +38,7 @@ export default function IdentifyStep({
             <div className="px-6 pt-12 pb-8 sm:px-12">
                 <div
                     aria-hidden="true"
-                    className="mx-auto size-18 rounded-full bg-[repeating-conic-gradient(var(--color-auth-logo-dark)_0_25%,var(--color-auth-logo-light)_0_50%)] bg-size-[9px_9px]"
+                    className="auth-logo-pattern mx-auto size-18 rounded-full"
                 />
                 <h2
                     id="auth-dialog-title"

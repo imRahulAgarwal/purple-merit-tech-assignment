@@ -2,6 +2,11 @@ import stylistic from "@stylistic/eslint-plugin";
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import tailwindcss from "eslint-plugin-tailwindcss";
+
+const ARBITRARY_CLASS = "/(^|[\\s:])-?[a-z][a-z0-9-]*-\\[[^\\]\\s]+\\]/";
+const OUTSIDE_CLASS_NAME = ":not(JSXAttribute[name.name='className'] *)";
+const ARBITRARY_MESSAGE = "Do not use arbitrary Tailwind values. Use the scale or add a token in globals.css.";
 
 const eslintConfig = defineConfig([
     ...nextVitals,
@@ -21,6 +26,22 @@ const eslintConfig = defineConfig([
                     blankLine: "always",
                     prev: "block-like",
                     next: "*",
+                },
+            ],
+        },
+    },
+    {
+        files: ["src/**/*.{ts,tsx}"],
+        plugins: { tailwindcss },
+        settings: { tailwindcss: { cssConfigPath: "./src/app/globals.css" } },
+        rules: {
+            "tailwindcss/no-arbitrary-value": "error",
+            "no-restricted-syntax": [
+                "error",
+                { selector: `Literal[value=${ARBITRARY_CLASS}]${OUTSIDE_CLASS_NAME}`, message: ARBITRARY_MESSAGE },
+                {
+                    selector: `TemplateElement[value.raw=${ARBITRARY_CLASS}]${OUTSIDE_CLASS_NAME}`,
+                    message: ARBITRARY_MESSAGE,
                 },
             ],
         },
