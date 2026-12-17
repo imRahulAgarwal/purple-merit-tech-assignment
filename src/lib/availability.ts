@@ -4,10 +4,15 @@ import {
     type Availability,
     type BookingRules,
     type DayKey,
+    type TimeSlot,
 } from "@/data/bookings";
+import { sortSlots } from "@/lib/time-slots";
 
 export type AvailabilityAction =
     | { type: "dayToggled"; day: DayKey }
+    | { type: "slotSaved"; day: DayKey; slotIndex: number | null; slot: TimeSlot }
+    | { type: "slotRemoved"; day: DayKey; slotIndex: number }
+    | { type: "hoursCopied"; fromDay: DayKey; toDays: DayKey[] }
     | { type: "timezoneChanged"; timezone: string }
     | { type: "bookingRuleChanged"; rule: keyof BookingRules; value: number }
     | { type: "bookingRulesReset" }
@@ -26,6 +31,39 @@ export function availabilityReducer(state: Availability, action: AvailabilityAct
                 ...state,
                 weeklyHours: { ...state.weeklyHours, [action.day]: { isOn: isTurningOn, slots } },
             };
+        }
+
+        case "slotSaved": {
+            const dayHours = state.weeklyHours[action.day];
+            const otherSlots = dayHours.slots.filter((_, index) => {
+                return index !== action.slotIndex;
+            });
+            const slots = sortSlots({ slots: [...otherSlots, action.slot] });
+
+            return { ...state, weeklyHours: { ...state.weeklyHours, [action.day]: { isOn: true, slots } } };
+        }
+
+        case "slotRemoved": {
+            const dayHours = state.weeklyHours[action.day];
+            const slots = dayHours.slots.filter((_, index) => {
+                return index !== action.slotIndex;
+            });
+
+            return {
+                ...state,
+                weeklyHours: { ...state.weeklyHours, [action.day]: { isOn: slots.length > 0, slots } },
+            };
+        }
+
+        case "hoursCopied": {
+            const sourceSlots = state.weeklyHours[action.fromDay].slots;
+            const weeklyHours = { ...state.weeklyHours };
+
+            for (const day of action.toDays) {
+                weeklyHours[day] = { isOn: true, slots: sourceSlots };
+            }
+
+            return { ...state, weeklyHours };
         }
 
         case "timezoneChanged":

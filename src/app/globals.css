@@ -123,6 +123,9 @@
 
     --grid-template-columns-auth-photo-actions: 1fr 206px;
 
+    /* An open slot chip has a 0.5px thicker border, so its padding is 0.5px less than 11px to keep the width. */
+    --spacing-slot-chip-open: 10.5px;
+
     /*
      * Top of each auth card, written as "50dvh - (480 - top)". This keeps the design's position on a
      * 960px-tall viewport and stays roughly centred on others.

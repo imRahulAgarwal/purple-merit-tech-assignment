@@ -69,6 +69,15 @@ export default function AvailabilityPage() {
                     onToggleDay={(day) => {
                         dispatch({ type: "dayToggled", day });
                     }}
+                    onSaveSlot={({ day, slotIndex, slot }) => {
+                        dispatch({ type: "slotSaved", day, slotIndex, slot });
+                    }}
+                    onRemoveSlot={({ day, slotIndex }) => {
+                        dispatch({ type: "slotRemoved", day, slotIndex });
+                    }}
+                    onCopyHours={({ fromDay, toDays }) => {
+                        dispatch({ type: "hoursCopied", fromDay, toDays });
+                    }}
                 />
                 <div className="flex w-90 shrink-0 flex-col gap-4.5">
                     <UnavailableDaysCard

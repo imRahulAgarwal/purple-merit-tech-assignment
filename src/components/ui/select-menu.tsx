@@ -1,7 +1,12 @@
 "use client";
 
 import { Check, ChevronDown } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+
+import { useDismiss } from "@/hooks/use-dismiss";
+
+// Matches the list's p-1.5.
+const OPTION_LIST_PADDING = 6;
 
 export type SelectOption<Value> = {
     value: Value;
@@ -50,25 +55,32 @@ export default function SelectMenu<Value extends string | number>({
         return option.value === value;
     });
 
+    const closeMenu = useCallback(() => {
+        setIsOpen(false);
+    }, []);
+
+    useDismiss({ ref: wrapperRef, isOpen, onDismiss: closeMenu });
+
+    // The list opens with the current value third from the top, as in the design (two earlier
+    // times stay visible above it).
     useEffect(() => {
-        if (isOpen === false) {
+        const list = listRef.current;
+        const selectedIndex = options.findIndex((option) => {
+            return option.value === value;
+        });
+
+        if (isOpen === false || list === null || selectedIndex < 0) {
             return;
         }
 
-        function closeOnOutsideClick(event: PointerEvent) {
-            if (wrapperRef.current?.contains(event.target as Node) === false) {
-                setIsOpen(false);
-            }
-        }
+        const selectedOption = list.children[selectedIndex] as HTMLElement;
 
-        document.addEventListener("pointerdown", closeOnOutsideClick);
-
-        return () => {
-            document.removeEventListener("pointerdown", closeOnOutsideClick);
-        };
+        list.scrollTop = selectedOption.offsetTop - 2 * selectedOption.offsetHeight - OPTION_LIST_PADDING;
+        // Only when the menu opens: arrow keys scroll on their own below.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isOpen]);
 
-    // Keep the highlighted option in view, so the list opens scrolled to the current value.
+    // Keep the option picked with the arrow keys in view.
     useEffect(() => {
         if (isOpen === false) {
             return;
