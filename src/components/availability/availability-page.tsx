@@ -1,27 +1,40 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useReducer, useState } from "react";
 
 import AvailabilityHeader, { type SaveStatus } from "@/components/availability/availability-header";
+import AvailabilityTabs, { type AvailabilityTab } from "@/components/availability/availability-tabs";
 import BarterCard from "@/components/availability/barter-card";
 import BookingPagePill from "@/components/availability/booking-page-pill";
 import BookingRulesCard from "@/components/availability/booking-rules-card";
 import UnavailableDaysCard from "@/components/availability/unavailable-days-card";
+import PricingPlaceholder from "@/components/availability/pricing-placeholder";
+import UnavailableDaysModal from "@/components/availability/unavailable-days-modal";
+import UnsavedChangesDialog, { type UnsavedChangesReason } from "@/components/availability/unsaved-changes-dialog";
 import WeeklyHoursCard from "@/components/availability/weekly-hours-card";
 import SuccessToast from "@/components/ui/success-toast";
 import { TOAST_VISIBLE_MS } from "@/data/bookings";
 import { availabilityReducer, isSameAvailability } from "@/lib/availability";
 import { useBookings } from "@/providers/bookings-provider";
+import { useNavigationGuard } from "@/providers/navigation-guard-provider";
 
 /*
  * The page edits a draft. "Save availability" is enabled only while the draft differs from the
- * saved copy in BookingsProvider.
+ * saved copy in BookingsProvider. Leaving the page or switching to Pricing with unsaved changes
+ * asks first (B09, B10).
  */
 export default function AvailabilityPage() {
     const { savedAvailability, saveAvailability } = useBookings();
     const [draft, dispatch] = useReducer(availabilityReducer, savedAvailability);
     const [isSaving, setIsSaving] = useState(false);
     const [isToastVisible, setIsToastVisible] = useState(false);
+    const [isUnavailableModalOpen, setIsUnavailableModalOpen] = useState(false);
+    const [activeTab, setActiveTab] = useState<AvailabilityTab>("availability");
+    const [unsavedReason, setUnsavedReason] = useState<UnsavedChangesReason | null>(null);
+    const [pendingHref, setPendingHref] = useState<string | null>(null);
+    const router = useRouter();
+    const { setGuard } = useNavigationGuard();
     const isDirty = isSameAvailability({ first: draft, second: savedAvailability }) === false;
 
     let saveStatus: SaveStatus = "clean";
@@ -46,11 +59,73 @@ export default function AvailabilityPage() {
         };
     }, [isToastVisible]);
 
+    useEffect(() => {
+        if (isDirty === false) {
+            setGuard(null);
+
+            return;
+        }
+
+        setGuard((href) => {
+            setPendingHref(href);
+            setUnsavedReason("leave");
+
+            return true;
+        });
+
+        function warnBeforeUnload(event: BeforeUnloadEvent) {
+            event.preventDefault();
+        }
+
+        window.addEventListener("beforeunload", warnBeforeUnload);
+
+        return () => {
+            setGuard(null);
+            window.removeEventListener("beforeunload", warnBeforeUnload);
+        };
+    }, [isDirty, setGuard]);
+
     async function saveDraft() {
         setIsSaving(true);
         await saveAvailability({ availability: draft });
         setIsSaving(false);
         setIsToastVisible(true);
+    }
+
+    function selectTab(tab: AvailabilityTab) {
+        if (tab === "pricing" && isDirty) {
+            setUnsavedReason("pricing");
+
+            return;
+        }
+
+        setActiveTab(tab);
+    }
+
+    // Runs after the user picks Discard or Save in the unsaved-changes dialog.
+    function continueAfterDialog() {
+        setUnsavedReason(null);
+
+        if (unsavedReason === "pricing") {
+            setActiveTab("pricing");
+
+            return;
+        }
+
+        if (pendingHref !== null) {
+            setGuard(null);
+            router.push(pendingHref);
+        }
+    }
+
+    function discardChanges() {
+        dispatch({ type: "replaced", availability: savedAvailability });
+        continueAfterDialog();
+    }
+
+    async function saveAndContinue() {
+        await saveDraft();
+        continueAfterDialog();
     }
 
     return (
@@ -63,7 +138,12 @@ export default function AvailabilityPage() {
                 }}
                 onSave={saveDraft}
             />
-            <div className="mt-5.5 flex items-start gap-6">
+            <AvailabilityTabs
+                activeTab={activeTab}
+                onSelect={selectTab}
+            />
+            {activeTab === "pricing" ? <PricingPlaceholder /> : null}
+            <div className={`mt-6.5 flex items-start gap-6 ${activeTab === "pricing" ? "hidden" : ""}`}>
                 <WeeklyHoursCard
                     weeklyHours={draft.weeklyHours}
                     onToggleDay={(day) => {
@@ -85,6 +165,9 @@ export default function AvailabilityPage() {
                         onRemove={(id) => {
                             dispatch({ type: "unavailableRangeRemoved", id });
                         }}
+                        onAddClick={() => {
+                            setIsUnavailableModalOpen(true);
+                        }}
                     />
                     <BookingRulesCard
                         bookingRules={draft.bookingRules}
@@ -99,6 +182,26 @@ export default function AvailabilityPage() {
                 </div>
             </div>
             <BookingPagePill />
+            <UnavailableDaysModal
+                isOpen={isUnavailableModalOpen}
+                existingRanges={draft.unavailableRanges}
+                onAdd={(range) => {
+                    dispatch({ type: "unavailableRangeAdded", range });
+                }}
+                onClose={() => {
+                    setIsUnavailableModalOpen(false);
+                }}
+            />
+            <UnsavedChangesDialog
+                reason={unsavedReason}
+                isSaving={isSaving}
+                onDiscard={discardChanges}
+                onSave={saveAndContinue}
+                onStay={() => {
+                    setUnsavedReason(null);
+                    setPendingHref(null);
+                }}
+            />
             <SuccessToast isVisible={isToastVisible}>
                 <span>
                     Availability saved{" "}

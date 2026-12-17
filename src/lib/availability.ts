@@ -5,6 +5,7 @@ import {
     type BookingRules,
     type DayKey,
     type TimeSlot,
+    type UnavailableRange,
 } from "@/data/bookings";
 import { sortSlots } from "@/lib/time-slots";
 
@@ -16,6 +17,7 @@ export type AvailabilityAction =
     | { type: "timezoneChanged"; timezone: string }
     | { type: "bookingRuleChanged"; rule: keyof BookingRules; value: number }
     | { type: "bookingRulesReset" }
+    | { type: "unavailableRangeAdded"; range: UnavailableRange }
     | { type: "unavailableRangeRemoved"; id: string }
     | { type: "replaced"; availability: Availability };
 
@@ -72,6 +74,9 @@ export function availabilityReducer(state: Availability, action: AvailabilityAct
             return { ...state, bookingRules: { ...state.bookingRules, [action.rule]: action.value } };
         case "bookingRulesReset":
             return { ...state, bookingRules: RECOMMENDED_BOOKING_RULES };
+        case "unavailableRangeAdded":
+            // Newest first, as the card lists them.
+            return { ...state, unavailableRanges: [action.range, ...state.unavailableRanges] };
         case "unavailableRangeRemoved":
             return {
                 ...state,

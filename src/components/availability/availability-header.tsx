@@ -1,6 +1,5 @@
 import { ArrowLeft, Globe } from "lucide-react";
-import Link from "next/link";
-
+import GuardedLink from "@/components/dashboard/guarded-link";
 import Button from "@/components/ui/button";
 import SelectMenu from "@/components/ui/select-menu";
 import { TIMEZONE_OPTIONS } from "@/data/bookings";
@@ -46,7 +45,7 @@ export default function AvailabilityHeader({
 }: AvailabilityHeaderProps) {
     return (
         <>
-            <Link
+            <GuardedLink
                 href="/bookings"
                 className="-mt-1.5 flex w-fit items-center gap-2 text-sm leading-5 text-muted">
                 <ArrowLeft
@@ -55,10 +54,12 @@ export default function AvailabilityHeader({
                     className="size-3.5"
                 />
                 Bookings
-            </Link>
+            </GuardedLink>
             <header className="mt-5.75 flex items-start justify-between gap-6">
                 <div>
-                    <h1 className="font-heading text-2xl leading-8 font-semibold text-ink-strong">Availability</h1>
+                    <h1 className="font-heading text-2xl leading-8 font-semibold text-ink-strong">
+                        Availability &amp; pricing
+                    </h1>
                     <p className="mt-1 text-sm leading-5 text-muted">
                         Set when people can book you, and what your calls cost.
                     </p>

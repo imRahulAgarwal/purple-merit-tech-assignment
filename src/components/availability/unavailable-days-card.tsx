@@ -7,9 +7,10 @@ import { getRangeDateBox } from "@/lib/dates";
 type UnavailableDaysCardProps = {
     ranges: UnavailableRange[];
     onRemove: (id: string) => void;
+    onAddClick: () => void;
 };
 
-export default function UnavailableDaysCard({ ranges, onRemove }: UnavailableDaysCardProps) {
+export default function UnavailableDaysCard({ ranges, onRemove, onAddClick }: UnavailableDaysCardProps) {
     return (
         <section className="rounded-2xl border border-border p-5">
             <h2 className="font-heading text-base leading-6 font-semibold text-ink-strong">Unavailable days</h2>
@@ -57,6 +58,7 @@ export default function UnavailableDaysCard({ ranges, onRemove }: UnavailableDay
             <Button
                 variant="secondary"
                 size="custom"
+                onClick={onAddClick}
                 className="mt-3 h-8.75 w-full rounded-lg text-sm">
                 Add unavailable days
             </Button>

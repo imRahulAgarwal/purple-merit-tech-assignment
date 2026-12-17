@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-
+import GuardedLink from "@/components/dashboard/guarded-link";
 import NavIcon from "@/components/dashboard/nav-icon";
 import type { NavItem } from "@/data/dashboard";
 
@@ -14,7 +13,7 @@ export default function SidebarNavLink({ item, isActive }: SidebarNavLinkProps) 
     const stateClassName = isActive ? "border-border bg-white" : "border-transparent hover:bg-white/60";
 
     return (
-        <Link
+        <GuardedLink
             href={item.href}
             aria-current={isActive ? "page" : undefined}
             className={`flex h-11 items-center gap-2.5 rounded-control border pr-1.75 pl-2.5 text-base text-ink ${stateClassName}`}>
@@ -28,6 +27,6 @@ export default function SidebarNavLink({ item, isActive }: SidebarNavLinkProps) 
                     {item.badgeCount}
                 </span>
             )}
-        </Link>
+        </GuardedLink>
     );
 }
