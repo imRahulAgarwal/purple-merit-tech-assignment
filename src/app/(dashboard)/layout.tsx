@@ -1,4 +1,5 @@
 import Sidebar from "@/components/dashboard/sidebar";
+import BookingsProvider from "@/providers/bookings-provider";
 
 /*
  * Shell for every signed-in page: the sidebar and a main area with the design's padding
@@ -8,7 +9,9 @@ export default function DashboardLayout({ children }: LayoutProps<"/">) {
     return (
         <div className="dashboard-text flex min-h-dvh min-w-7xl bg-white">
             <Sidebar />
-            <main className="min-w-0 flex-1 pt-8 pr-10 pb-10 pl-8">{children}</main>
+            <main className="min-w-0 flex-1 pt-8 pr-10 pb-10 pl-8">
+                <BookingsProvider>{children}</BookingsProvider>
+            </main>
         </div>
     );
 }
