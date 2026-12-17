@@ -4,6 +4,7 @@
 @theme inline {
     --font-sans: var(--font-inter-sans);
     --font-geist: var(--font-geist-sans);
+    --font-heading: var(--font-instrument-sans);
 }
 
 /*
@@ -11,6 +12,8 @@
  * Shared names have the same hex in every flow.
  * Values with "landing-" prefix are used in the landing page.
  * Values with "auth-" prefix are used in the authentication flow.
+ * Values with "stat-" prefix are the stat cards, which use their own grey palette in the design.
+ * Values with "hero-" prefix are the dark card on the empty bookings page.
  */
 @theme {
     --color-ink: #353241;
@@ -47,6 +50,53 @@
     --color-auth-button-grey: #8a8a94;
     --color-auth-logo-light: #fafafa;
     --color-auth-logo-dark: #ebebeb;
+
+    --color-faint: #8a8a96;
+    --color-disabled-text: #a09fa8;
+    --color-disabled-option: #bebdc4;
+    --color-border-warm: #d8d5cf;
+    --color-border-input: #e6e3de;
+    --color-surface: #f5f6f9;
+    --color-surface-warm: #f3f2f0;
+    --color-disabled-bg: #eceae7;
+    --color-dark-raised: #2e2d34;
+    --color-on-dark: #c8c7d0;
+    --color-warning-bg: #fff4e5;
+    --color-warning: #b06810;
+    --color-success-bg: #eafaf0;
+    --color-success: #2e9260;
+    --color-danger: #d94848;
+    --color-danger-bg: #ffebeb;
+    --color-danger-text: #be2828;
+    --color-badge: #e65358;
+    --color-avatar-dark: #2b2b2b;
+    --color-frame: #c0bebc;
+    --color-overlay: rgb(24 23 29 / 0.45);
+    --color-overlay-light: rgb(24 23 29 / 0.22);
+
+    --color-hero-eyebrow: #aaa8b4;
+    --color-hero-fine: #9695a0;
+    --color-hero-ring: #2d2c31;
+
+    --color-stat-border: #ededed;
+    --color-stat-inner: #f5f5f5;
+    --color-stat-label: #757575;
+    --color-stat-up: #339933;
+    --color-stat-trend: #929292;
+    --color-stat-icon: #613584;
+    --color-stat-icon-bg: #e5deeb;
+
+    --shadow-pop: 0 8px 24px rgb(24 23 29 / 0.12);
+    --shadow-modal: 0 24px 48px rgb(24 23 29 / 0.18);
+}
+
+/*
+ * Body text on the dashboard pages. The design's Inter matches optical size 20: the default (14)
+ * runs about 3% wider, which moves line breaks.
+ */
+.dashboard-text {
+    font-family: var(--font-inter-optical);
+    font-variation-settings: "opsz" 20;
 }
 
 /* The page behind an open modal must not scroll. */

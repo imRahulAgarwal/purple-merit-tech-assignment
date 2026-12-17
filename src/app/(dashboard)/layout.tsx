@@ -1,0 +1,14 @@
+import Sidebar from "@/components/dashboard/sidebar";
+
+/*
+ * Shell for every signed-in page: the sidebar and a main area with the design's padding
+ * (content runs from x 300 to x 1400 on a 1440 screen). Below 1280 the page scrolls sideways.
+ */
+export default function DashboardLayout({ children }: LayoutProps<"/">) {
+    return (
+        <div className="dashboard-text flex min-h-dvh min-w-7xl bg-white">
+            <Sidebar />
+            <main className="min-w-0 flex-1 pt-8 pr-10 pb-10 pl-8">{children}</main>
+        </div>
+    );
+}
