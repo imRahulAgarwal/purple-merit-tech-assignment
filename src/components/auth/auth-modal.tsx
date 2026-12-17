@@ -3,8 +3,21 @@
 import { useReducer } from "react";
 
 import AuthDialog from "@/components/auth/auth-dialog";
+import CheckInboxStep from "@/components/auth/steps/check-inbox-step";
+import CreatePasswordStep from "@/components/auth/steps/create-password-step";
+import EnterPasswordStep from "@/components/auth/steps/enter-password-step";
 import IdentifyStep from "@/components/auth/steps/identify-step";
-import { authFlowReducer, INITIAL_AUTH_FLOW_STATE, type AuthFlowState } from "@/lib/auth-flow";
+import OtpStep from "@/components/auth/steps/otp-step";
+import ProfileStep from "@/components/auth/steps/profile-step";
+import ResetPasswordStep from "@/components/auth/steps/reset-password-step";
+import SignedInStep from "@/components/auth/steps/signed-in-step";
+import {
+    authFlowReducer,
+    INITIAL_AUTH_FLOW_STATE,
+    type AuthFlowState,
+    type AuthStep,
+    type IdentifyMode,
+} from "@/lib/auth-flow";
 
 type AuthModalProps = {
     isOpen: boolean;
@@ -63,6 +76,10 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
         onClose();
     }
 
+    function showStep({ step }: { step: AuthStep }) {
+        dispatch({ type: "showStep", step });
+    }
+
     return (
         <AuthDialog
             isOpen={isOpen}
@@ -75,8 +92,21 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
             {isOpen && (
                 <AuthStepContent
                     state={state}
+                    onShowStep={showStep}
                     onEmailChecked={({ email, hasAccount }) => {
                         dispatch({ type: "emailChecked", email, hasAccount });
+                    }}
+                    onOtpSent={({ phoneDigits }) => {
+                        dispatch({ type: "otpSent", phoneDigits });
+                    }}
+                    onIdentifyModeChange={(identifyMode) => {
+                        dispatch({ type: "identifyModeChanged", identifyMode });
+                    }}
+                    onBack={() => {
+                        dispatch({ type: "goBack" });
+                    }}
+                    onEditIdentity={() => {
+                        dispatch({ type: "editIdentity" });
                     }}
                 />
             )}
@@ -86,19 +116,101 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
 
 type AuthStepContentProps = {
     state: AuthFlowState;
+    onShowStep: (options: { step: AuthStep }) => void;
     onEmailChecked: (result: { email: string; hasAccount: boolean }) => void;
+    onOtpSent: (result: { phoneDigits: string }) => void;
+    onIdentifyModeChange: (identifyMode: IdentifyMode) => void;
+    onBack: () => void;
+    onEditIdentity: () => void;
 };
 
-function AuthStepContent({ state, onEmailChecked }: AuthStepContentProps) {
+function AuthStepContent({
+    state,
+    onShowStep,
+    onEmailChecked,
+    onOtpSent,
+    onIdentifyModeChange,
+    onBack,
+    onEditIdentity,
+}: AuthStepContentProps) {
     switch (state.step) {
         case "identify":
             return (
                 <IdentifyStep
+                    mode={state.identifyMode}
+                    onModeChange={onIdentifyModeChange}
                     email={state.email}
+                    phoneDigits={state.phoneDigits}
                     onEmailChecked={onEmailChecked}
+                    onOtpSent={onOtpSent}
                 />
             );
-        default:
-            return null;
+        case "enterPassword":
+            return (
+                <EnterPasswordStep
+                    email={state.email}
+                    onBack={onBack}
+                    onEditEmail={onEditIdentity}
+                    onForgotPassword={() => {
+                        onShowStep({ step: "resetPassword" });
+                    }}
+                    onSignedIn={() => {
+                        onShowStep({ step: "signedIn" });
+                    }}
+                />
+            );
+        case "createPassword":
+            return (
+                <CreatePasswordStep
+                    email={state.email}
+                    onBack={onBack}
+                    onEditEmail={onEditIdentity}
+                    onAccountCreated={() => {
+                        onShowStep({ step: "profile" });
+                    }}
+                />
+            );
+        case "resetPassword":
+            return (
+                <ResetPasswordStep
+                    email={state.email}
+                    onBack={onBack}
+                    onEditEmail={onEditIdentity}
+                    onLinkSent={() => {
+                        onShowStep({ step: "checkInbox" });
+                    }}
+                />
+            );
+        case "checkInbox":
+            return (
+                <CheckInboxStep
+                    email={state.email}
+                    onBack={onBack}
+                    onEditEmail={onEditIdentity}
+                    onBackToLogIn={() => {
+                        onShowStep({ step: "enterPassword" });
+                    }}
+                />
+            );
+        case "otp":
+            return (
+                <OtpStep
+                    phoneDigits={state.phoneDigits}
+                    onBack={onBack}
+                    onVerified={({ hasAccount }) => {
+                        onShowStep({ step: hasAccount ? "signedIn" : "profile" });
+                    }}
+                />
+            );
+        case "profile":
+            return (
+                <ProfileStep
+                    onCompleted={() => {
+                        onShowStep({ step: "signedIn" });
+                    }}
+                />
+            );
+        case "signedIn":
+            return <SignedInStep />;
     }
 }
