@@ -24,7 +24,7 @@ const PLACEMENT_CLASS_NAMES: Record<ModalPlacement, { dialog: string; layout: st
     right: {
         dialog: "backdrop:bg-overlay-light",
         layout: "flex h-full justify-end",
-        panel: "h-full",
+        panel: "h-full overflow-hidden rounded-l-2xl",
     },
 };
 

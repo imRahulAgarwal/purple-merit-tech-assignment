@@ -151,6 +151,17 @@ export default function BookingsDashboard() {
                             showNotDesigned({ message: "More actions are coming soon" });
                         }}
                     />
+                    {callsThisWeek.length === 0 ? null : (
+                        // Its confirm step is not designed, so it only shows a toast.
+                        <button
+                            type="button"
+                            onClick={() => {
+                                showNotDesigned({ message: "Cancelling all calls is coming soon" });
+                            }}
+                            className="mx-auto mt-10.5 flex h-12.25 w-50 cursor-pointer items-center justify-center rounded-xl bg-danger text-sm font-medium text-white">
+                            Cancel all upcoming calls
+                        </button>
+                    )}
                 </div>
                 <aside className="flex w-85 shrink-0 flex-col gap-4.5">
                     {nextCall === undefined ? null : (

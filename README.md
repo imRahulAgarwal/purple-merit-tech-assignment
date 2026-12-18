@@ -92,6 +92,7 @@
 - Accept moves the request into Upcoming.
 - Decline shows a toast with Undo for 5 seconds.
 - Not designed, so they only show a toast: Join / Open lobby, Details and "⋯" on Upcoming rows.
+- "Cancel all upcoming calls" sits under Upcoming (from the design's dashboard variant). Its confirm step is not designed, so it only shows a toast.
 - The Pricing tab shows a "coming soon" note.
 
 ## My understanding of the design
@@ -115,6 +116,17 @@
 - **Warning icon colours.**
     - Warning icons are dark grey (`#353241`) in every error row, except "Profile photo is required", where the icon is red.
     - Each icon is 16px, centred on the text with a 6px gap.
+- **"1 other request for this time" line.**
+    - On Priya's request card, this line sits above "View details" in some dashboard screens (the details-drawer screen and others), but not in the "starts in 8 min" dashboard.
+    - Built: the line is shown whenever a request clashes with another one.
+- **"Availability" vs "Availability & pricing".**
+    - Some availability screens are titled "Availability" with no tabs. Others are titled "Availability & pricing" with Availability / Pricing tabs.
+    - Built: "Availability & pricing" with tabs, because the Pricing-tab dialog only makes sense with tabs. Pricing has no design, so it shows a "coming soon" note.
+- **Two "Save changes to availability?" dialogs.**
+    - The same unsaved-changes dialog is drawn twice with different buttons.
+    - Leaving the page (sidebar link or "← Bookings"): "Discard" · "Save and leave" · "Keep editing".
+    - Switching to the Pricing tab: "Discard" · "Save availability" · "Stay on Availability".
+    - Built: both as drawn, each for its own case. Closing or reloading the browser tab shows the browser's own prompt, which cannot be styled.
 
 ### Not covered by the design
 
@@ -122,3 +134,6 @@
     - The file picker offers only PNG and JPG, but a file picked through "All files" (for example a GIF, WebP or PDF) is not checked.
     - The design has no error for a wrong file type, so none is shown.
     - Only the 5 MB size limit and the upload-failed case have designed errors, and both are built.
+- **No way to remove a time slot.**
+    - The slot editor in the design has only save (✓) and cancel (×).
+    - Added: a trash button in the slot editor, so a slot can be removed. Without it, a slot could only be changed, never deleted.
