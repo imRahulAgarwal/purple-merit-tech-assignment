@@ -81,13 +81,11 @@ export default function ProfileStep({ onCompleted }: { onCompleted: () => void }
         if (isAvailable === false) {
             setError("username", { type: "server", message: AUTH_MESSAGES.usernameTaken });
             setUsernameSuggestions(getUsernameSuggestions({ firstName: values.firstName, lastName: values.lastName }));
-
             return;
         }
 
         if (photoUrl === null) {
             setPhotoError("required");
-
             return;
         }
 

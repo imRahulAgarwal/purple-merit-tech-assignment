@@ -44,7 +44,6 @@ export function formatDuration({ minutes }: { minutes: number }) {
     if (minutes < MINUTES_PER_DAY) {
         const hours = Math.floor(minutes / MINUTES_PER_HOUR);
         const restMinutes = minutes % MINUTES_PER_HOUR;
-
         return restMinutes === 0 ? `${hours}h` : `${hours}h ${restMinutes}m`;
     }
 

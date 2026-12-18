@@ -49,9 +49,8 @@ function getDayClassName({
         const isEnd = isoDate === endDate;
 
         if (isStart || isEnd) {
-            const startRadius = isStart ? "rounded-l-md" : "";
-            const endRadius = isEnd ? "rounded-r-md" : "";
-
+            const startRadius = isStart ? "rounded-l-lg" : "";
+            const endRadius = isEnd ? "rounded-r-lg" : "";
             return `bg-ink-strong font-semibold text-white ${startRadius} ${endRadius}`;
         }
 
@@ -68,7 +67,7 @@ function getDayClassName({
         return "cursor-not-allowed text-faint";
     }
 
-    return "cursor-pointer text-ink-strong hover:bg-surface hover:rounded-md";
+    return "cursor-pointer text-ink-strong hover:bg-surface hover:rounded-lg";
 }
 
 // Month grid for picking a range of days. Weeks start on Monday. Past days cannot be picked.

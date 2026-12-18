@@ -62,7 +62,6 @@ export default function AvailabilityPage() {
     useEffect(() => {
         if (isDirty === false) {
             setGuard(null);
-
             return;
         }
 
@@ -95,7 +94,6 @@ export default function AvailabilityPage() {
     function selectTab(tab: AvailabilityTab) {
         if (tab === "pricing" && isDirty) {
             setUnsavedReason("pricing");
-
             return;
         }
 
@@ -108,7 +106,6 @@ export default function AvailabilityPage() {
 
         if (unsavedReason === "pricing") {
             setActiveTab("pricing");
-
             return;
         }
 

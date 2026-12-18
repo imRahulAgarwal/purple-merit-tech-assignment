@@ -55,7 +55,6 @@ export default function useProfilePhoto() {
 
         if (file.size > MAX_PHOTO_SIZE_BYTES) {
             setPhotoError("tooLarge");
-
             return;
         }
 
@@ -92,7 +91,6 @@ export default function useProfilePhoto() {
         if (isUploaded === false) {
             setPendingUpload({ blob, fileName });
             closeCrop();
-
             return;
         }
 
@@ -112,7 +110,6 @@ export default function useProfilePhoto() {
 
         if (blob === null) {
             setIsUploading(false);
-
             return;
         }
 

@@ -28,7 +28,6 @@ export function availabilityReducer(state: Availability, action: AvailabilityAct
             const isTurningOn = dayHours.isOn === false;
             // Switching a day off keeps its slots, so they come back when it is switched on again.
             const slots = isTurningOn && dayHours.slots.length === 0 ? [DEFAULT_DAY_SLOT] : dayHours.slots;
-
             return {
                 ...state,
                 weeklyHours: { ...state.weeklyHours, [action.day]: { isOn: isTurningOn, slots } },
@@ -41,7 +40,6 @@ export function availabilityReducer(state: Availability, action: AvailabilityAct
                 return index !== action.slotIndex;
             });
             const slots = sortSlots({ slots: [...otherSlots, action.slot] });
-
             return { ...state, weeklyHours: { ...state.weeklyHours, [action.day]: { isOn: true, slots } } };
         }
 
@@ -50,7 +48,6 @@ export function availabilityReducer(state: Availability, action: AvailabilityAct
             const slots = dayHours.slots.filter((_, index) => {
                 return index !== action.slotIndex;
             });
-
             return {
                 ...state,
                 weeklyHours: { ...state.weeklyHours, [action.day]: { isOn: slots.length > 0, slots } },

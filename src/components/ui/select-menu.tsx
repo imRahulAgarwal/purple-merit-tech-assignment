@@ -128,7 +128,6 @@ export default function SelectMenu<Value extends string | number>({
             event.preventDefault();
             event.stopPropagation();
             setIsOpen(false);
-
             return;
         }
 
@@ -137,12 +136,10 @@ export default function SelectMenu<Value extends string | number>({
 
             if (isOpen === false) {
                 openMenu();
-
                 return;
             }
 
             setActiveIndex(findEnabledIndex({ from: activeIndex, step: event.key === "ArrowDown" ? 1 : -1 }));
-
             return;
         }
 
@@ -165,7 +162,6 @@ export default function SelectMenu<Value extends string | number>({
                 onClick={() => {
                     if (isOpen) {
                         setIsOpen(false);
-
                         return;
                     }
 

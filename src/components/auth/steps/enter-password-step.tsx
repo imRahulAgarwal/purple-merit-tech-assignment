@@ -51,7 +51,6 @@ export default function EnterPasswordStep({
 
         if (isCorrect === false) {
             setError("password", { type: "server", message: AUTH_MESSAGES.incorrectPassword });
-
             return;
         }
 

@@ -19,11 +19,11 @@ export const MIN_PASSWORD_LENGTH = 8;
 
 // Mock backend values. Listed in the README so every screen can be reached.
 export const MOCK_DELAY_MS = 600;
-export const MOCK_EXISTING_EMAIL = "rahulagarwal@example.com";
+export const MOCK_EXISTING_EMAIL = "aanya@example.com";
 export const MOCK_PASSWORD = "ExamplePassword@123";
 export const MOCK_EXISTING_PHONE = "9876543210";
 export const MOCK_OTP = "123456";
-export const MOCK_TAKEN_USERNAMES = ["rahulagarwal", "rahul", "admin", "creator"];
+export const MOCK_TAKEN_USERNAMES = ["aanya", "admin", "creator"];
 export const MOCK_UPLOAD_FAIL_KEYWORD = "fail";
 
 export const AUTH_MESSAGES = {

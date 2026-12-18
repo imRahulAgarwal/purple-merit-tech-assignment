@@ -13,7 +13,7 @@ function toUsernamePart({ name }: { name: string }) {
 
 /**
  * Builds the three suggestions shown when a username is taken,
- * following the design's pattern: rahul.agarwal, rahul_a, itsrahul.
+ * following the design's pattern: aanya.kapoor, aanya_k, itsaanya.
  */
 export function getUsernameSuggestions({ firstName, lastName }: { firstName: string; lastName: string }) {
     const first = toUsernamePart({ name: firstName });
