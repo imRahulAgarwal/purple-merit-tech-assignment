@@ -29,7 +29,7 @@ export default function ResetPasswordStep({ email, onBack, onEditEmail, onLinkSe
     return (
         <AuthCard
             size="auth"
-            className="p-6 sm:p-12">
+            className="flex flex-col gap-6 p-6 sm:p-12">
             <BackButton onClick={onBack} />
             <EmailPill
                 email={email}
@@ -43,8 +43,7 @@ export default function ResetPasswordStep({ email, onBack, onEditEmail, onLinkSe
             <PrimaryButton
                 type="button"
                 isLoading={isSending}
-                onClick={sendLink}
-                className="mt-6">
+                onClick={sendLink}>
                 Send Reset Link
             </PrimaryButton>
         </AuthCard>

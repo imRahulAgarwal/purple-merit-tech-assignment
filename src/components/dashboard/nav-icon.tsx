@@ -25,14 +25,14 @@ const NAV_ICONS: Record<NavIconName, LucideIcon> = {
     learn: BookOpen,
 };
 
-export default function NavIcon({ name, className = "" }: { name: NavIconName; className?: string }) {
+export default function NavIcon({ name }: { name: NavIconName }) {
     const Icon = NAV_ICONS[name];
 
     return (
         <Icon
             aria-hidden="true"
             strokeWidth={1.5}
-            className={`size-4 shrink-0 ${className}`}
+            className="size-4 shrink-0"
         />
     );
 }

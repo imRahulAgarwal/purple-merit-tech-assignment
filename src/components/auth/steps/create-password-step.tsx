@@ -47,7 +47,7 @@ export default function CreatePasswordStep({ email, onBack, onEditEmail, onAccou
     return (
         <AuthCard
             size="auth"
-            className="p-6 sm:p-12">
+            className="flex flex-col gap-6 p-6 sm:p-12">
             <BackButton onClick={onBack} />
             <EmailPill
                 email={email}
@@ -61,38 +61,38 @@ export default function CreatePasswordStep({ email, onBack, onEditEmail, onAccou
             <form
                 noValidate
                 onSubmit={handleSubmit(submitPassword)}
-                className="mt-6">
-                <label
-                    htmlFor="create-password"
-                    className="sr-only">
-                    Password
-                </label>
-                <PasswordInput
-                    id="create-password"
-                    autoComplete="new-password"
-                    placeholder="Create a password"
-                    data-autofocus
-                    hasError={hasError}
-                    aria-describedby={HINT_ID}
-                    {...register("password")}
-                />
-                {hasError ? (
-                    <ErrorMessage
-                        id={HINT_ID}
-                        message={AUTH_MESSAGES.weakPassword}
-                        className="mt-2"
+                className="flex flex-col gap-6">
+                <div className="flex flex-col gap-3">
+                    <label
+                        htmlFor="create-password"
+                        className="sr-only">
+                        Password
+                    </label>
+                    <PasswordInput
+                        id="create-password"
+                        autoComplete="new-password"
+                        placeholder="Create a password"
+                        data-autofocus
+                        hasError={hasError}
+                        aria-describedby={HINT_ID}
+                        {...register("password")}
                     />
-                ) : (
-                    <p
-                        id={HINT_ID}
-                        className="mt-2 text-sm leading-5 text-subtle">
-                        {AUTH_MESSAGES.passwordHint}
-                    </p>
-                )}
+                    {hasError ? (
+                        <ErrorMessage
+                            id={HINT_ID}
+                            message={AUTH_MESSAGES.weakPassword}
+                        />
+                    ) : (
+                        <p
+                            id={HINT_ID}
+                            className="font-sans text-xs leading-auto text-subtle">
+                            {AUTH_MESSAGES.passwordHint}
+                        </p>
+                    )}
+                </div>
                 <PrimaryButton
                     disabled={isStrongPassword({ password }) === false}
-                    isLoading={isSubmitting}
-                    className="mt-6">
+                    isLoading={isSubmitting}>
                     Create Account
                 </PrimaryButton>
             </form>

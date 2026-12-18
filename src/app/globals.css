@@ -5,6 +5,9 @@
     --font-sans: var(--font-inter-sans);
     --font-geist: var(--font-geist-sans);
     --font-heading: var(--font-instrument-sans);
+    --font-figtree: var(--font-figtree-family);
+    --font-dm-sans: var(--font-dm-sans-family);
+    --font-urbanist: var(--font-urbanist-family);
 }
 
 /*
@@ -14,6 +17,7 @@
  * Values with "auth-" prefix are used in the authentication flow.
  * Values with "stat-" prefix are the stat cards, which use their own grey palette in the design.
  * Values with "hero-" prefix are the dark card on the empty bookings page.
+ * Values with "site-" prefix are the creator's website preview on the "Here's your website" page.
  */
 @theme {
     --color-ink: #353241;
@@ -69,9 +73,10 @@
     --color-danger: #d94848;
     --color-danger-bg: #ffebeb;
     --color-danger-text: #be2828;
-    --color-badge: #e65358;
+    --color-badge: #e5484d;
     --color-avatar-dark: #2b2b2b;
-    --color-frame: #c0bebc;
+    /* Sidebar border: #00000033 from Figma. */
+    --color-frame: rgb(0 0 0 / 0.2);
     --color-overlay: rgb(24 23 29 / 0.45);
     --color-overlay-light: rgb(24 23 29 / 0.22);
 
@@ -87,11 +92,25 @@
     --color-stat-icon: #613584;
     --color-stat-icon-bg: #e5deeb;
 
+    --color-site-purple: #592eff;
+    --color-site-charcoal: #000100;
+    --color-site-orange: #ff4d00;
+    --color-site-red: #e9281f;
+    --color-site-accent: var(--color-site-purple);
+    --color-site-accent-dark: color-mix(in srgb, var(--color-site-accent) 12%, var(--color-ink-strong));
+    --color-site-page: #fbfbfb;
+    --color-site-highlights: #f4f4f4;
+    --color-site-image: #d0cecb;
+    --color-site-live-dot: #ff6666;
+    --color-site-image-more: #535251;
+    --color-site-scrollbar-track: #d9d9d9;
+
     --shadow-pop: 0 8px 24px rgb(24 23 29 / 0.12);
     --shadow-modal: 0 24px 48px rgb(24 23 29 / 0.18);
     --shadow-toast: 0 8px 24px rgb(24 23 29 / 0.18);
     --shadow-auth-card: 0 8px 24px rgb(24 23 29 / 0.08);
     --shadow-auth-photo: 0 12px 40px rgb(24 23 29 / 0.18);
+    --shadow-website-card: 0 4px 24px rgb(24 23 29 / 0.06);
 }
 
 /*
@@ -110,16 +129,22 @@
 
     --tracking-display: -0.5px;
     --tracking-heading: -0.3px;
-    --tracking-landing-eyebrow: 1px;
+    --tracking-landing-eyebrow: 0.1em;
     --tracking-call-label: 0.5px;
 
-    --leading-auth-photo: 1.2;
+    /*
+     * Figma's "Auto" line height (the inspector can show it as 100%). It renders at the font's own
+     * line spacing, about 1.2x for Inter, which CSS calls "normal". Not Tailwind's leading-normal (1.5).
+     */
+    --leading-auto: normal;
 
     --radius-box: 5px;
     --radius-control: 10px;
     --radius-hero-card: 14px;
 
     --border-width-medium: 1.5px;
+    /* Profile avatar: an 84.7px circle with a 2.65px outside stroke, 90px in all. Red on a photo error. */
+    --border-width-avatar-ring: 2.65px;
 
     --backdrop-blur-auth-low: 4px;
     --backdrop-blur-auth-high: 18.6px;
@@ -129,9 +154,13 @@
     /* An open slot chip has a 0.5px thicker border, so its padding is 0.5px less than 11px to keep the width. */
     --spacing-slot-chip-open: 10.5px;
 
+    /* Sidebar link: 9px top and bottom (with a 24px line and 1px border, 44px tall). */
+    --spacing-sidebar-link-y: 9px;
+
     /*
      * Top of each auth card, written as "50dvh - (480 - top)". This keeps the design's position on a
-     * 960px-tall viewport and stays roughly centred on others.
+     * 960px-tall viewport and stays roughly centred on others. The design moves the email card 48px
+     * lower once the field is active; it stays at the empty-field position here so it does not jump.
      */
     --spacing-auth-top-identify-email: max(16px, calc(50dvh - 305px));
     --spacing-auth-top-identify-mobile: max(16px, calc(50dvh - 218px));
@@ -185,4 +214,53 @@ html:has(dialog[open]) {
     border: none;
     border-radius: 9999px;
     background: var(--color-auth-avatar);
+}
+
+/*
+ * The website preview is drawn at 60% of a real page in the design. "zoom" (not "transform: scale")
+ * shrinks the layout box as well, so the preview's scroll height stays right.
+ */
+.site-preview-zoom {
+    zoom: 0.6;
+}
+
+/* The chosen colour drives every accent in the preview. The dark end of the event card follows it. */
+[data-site-color] {
+    --color-site-accent-dark: color-mix(in srgb, var(--color-site-accent) 12%, var(--color-ink-strong));
+}
+
+[data-site-color="purple"] {
+    --color-site-accent: var(--color-site-purple);
+}
+
+[data-site-color="charcoal"] {
+    --color-site-accent: var(--color-site-charcoal);
+}
+
+[data-site-color="orange"] {
+    --color-site-accent: var(--color-site-orange);
+}
+
+[data-site-color="red"] {
+    --color-site-accent: var(--color-site-red);
+}
+
+/* The preview's 8px square scrollbar from the design. */
+.site-preview-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+.site-preview-scroll::-webkit-scrollbar-track {
+    background: var(--color-site-scrollbar-track);
+}
+
+.site-preview-scroll::-webkit-scrollbar-thumb {
+    background: var(--color-auth-button-grey);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .site-preview-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-auth-button-grey) var(--color-site-scrollbar-track);
+    }
 }

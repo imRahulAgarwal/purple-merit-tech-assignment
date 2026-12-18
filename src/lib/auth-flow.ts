@@ -1,7 +1,7 @@
 // Step state for the auth modal.
 
 export type AuthStep =
-    "identify" | "enterPassword" | "createPassword" | "resetPassword" | "checkInbox" | "otp" | "profile" | "signedIn";
+    "identify" | "enterPassword" | "createPassword" | "resetPassword" | "checkInbox" | "otp" | "profile";
 
 export type IdentifyMode = "email" | "mobile";
 

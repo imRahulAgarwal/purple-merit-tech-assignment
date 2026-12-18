@@ -18,7 +18,7 @@ import { checkUsernameIsAvailable, saveProfile } from "@/lib/mock-auth";
 import { getUsernameSuggestions, normalizeUsername } from "@/lib/username";
 
 const USERNAME_ERROR_ID = "profile-username-error";
-const LABEL_CLASS_NAME = "block text-sm leading-5 font-medium text-muted";
+const LABEL_CLASS_NAME = "block text-caption leading-auto font-medium text-muted";
 
 /**
  * Continue checks the username first, then the photo, so each error appears on its own as designed.
@@ -97,15 +97,16 @@ export default function ProfileStep({ onCompleted }: { onCompleted: () => void }
 
     return (
         <>
+            {/* The design shows the crop modal alone; the card comes back on Cancel, on Save and behind the upload-failed modal. */}
             <AuthCard
                 size="profile"
-                className="px-6 py-12 sm:px-10">
+                className={`flex flex-col gap-6 px-6 py-12 sm:px-10 ${cropSource === null ? "" : "invisible"}`}>
                 <h2
                     id="auth-dialog-title"
-                    className="text-center text-page-title leading-9 font-bold text-ink">
+                    className="text-center text-page-title leading-auto font-bold text-ink">
                     Complete your profile
                 </h2>
-                <p className="mt-6 text-center text-sm leading-5 text-muted">This is how fans will see you.</p>
+                <p className="text-center text-sm leading-auto text-muted">This is how fans will see you.</p>
                 <input
                     ref={fileInputRef}
                     type="file"
@@ -122,9 +123,10 @@ export default function ProfileStep({ onCompleted }: { onCompleted: () => void }
                 />
                 <form
                     noValidate
-                    onSubmit={handleSubmit(submitProfile)}>
-                    <div className="mt-5 grid grid-cols-2 gap-3">
-                        <div>
+                    onSubmit={handleSubmit(submitProfile)}
+                    className="flex flex-col gap-6">
+                    <div className="grid grid-cols-2 gap-3">
+                        <div className="flex flex-col gap-1.5">
                             <label
                                 htmlFor="profile-first-name"
                                 className={LABEL_CLASS_NAME}>
@@ -136,11 +138,10 @@ export default function ProfileStep({ onCompleted }: { onCompleted: () => void }
                                 autoComplete="given-name"
                                 placeholder="First name"
                                 data-autofocus
-                                className="mt-1"
                                 {...register("firstName")}
                             />
                         </div>
-                        <div>
+                        <div className="flex flex-col gap-1.5">
                             <label
                                 htmlFor="profile-last-name"
                                 className={LABEL_CLASS_NAME}>
@@ -151,70 +152,69 @@ export default function ProfileStep({ onCompleted }: { onCompleted: () => void }
                                 variant="profile"
                                 autoComplete="family-name"
                                 placeholder="Last name"
-                                className="mt-1"
                                 {...register("lastName")}
                             />
                         </div>
                     </div>
-                    <label
-                        htmlFor="profile-username"
-                        className={`mt-5 ${LABEL_CLASS_NAME}`}>
-                        Username
-                    </label>
-                    <Controller
-                        control={control}
-                        name="username"
-                        render={({ field }) => {
-                            return (
-                                <TextInput
-                                    id="profile-username"
-                                    ref={field.ref}
-                                    name={field.name}
-                                    variant="profile"
-                                    autoComplete="username"
-                                    autoCapitalize="none"
-                                    spellCheck={false}
-                                    placeholder="Choose a username"
-                                    hasError={usernameError !== undefined}
-                                    aria-describedby={usernameError === undefined ? undefined : USERNAME_ERROR_ID}
-                                    className="mt-1"
-                                    value={field.value}
-                                    onBlur={field.onBlur}
-                                    onChange={(event) => {
-                                        clearErrors("username");
-                                        setUsernameSuggestions([]);
-                                        field.onChange(normalizeUsername({ value: event.target.value }));
-                                    }}
-                                />
-                            );
-                        }}
-                    />
-                    {usernameError !== undefined && (
-                        <ErrorMessage
-                            id={USERNAME_ERROR_ID}
-                            message={usernameError}
-                            className="mt-1"
-                        />
-                    )}
-                    {usernameSuggestions.length > 0 && (
-                        <div className="mt-1 flex flex-wrap items-start gap-2">
-                            <span className="text-xs leading-5 text-auth-chip-label">Try:</span>
-                            {usernameSuggestions.map((suggestion) => {
+                    <div className="flex flex-col gap-1.5">
+                        <label
+                            htmlFor="profile-username"
+                            className={LABEL_CLASS_NAME}>
+                            Username
+                        </label>
+                        <Controller
+                            control={control}
+                            name="username"
+                            render={({ field }) => {
                                 return (
-                                    <button
-                                        key={suggestion}
-                                        type="button"
-                                        onClick={() => {
-                                            chooseSuggestion({ suggestion });
+                                    <TextInput
+                                        id="profile-username"
+                                        ref={field.ref}
+                                        name={field.name}
+                                        variant="profile"
+                                        autoComplete="username"
+                                        autoCapitalize="none"
+                                        spellCheck={false}
+                                        placeholder="Choose a username"
+                                        hasError={usernameError !== undefined}
+                                        aria-describedby={usernameError === undefined ? undefined : USERNAME_ERROR_ID}
+                                        value={field.value}
+                                        onBlur={field.onBlur}
+                                        onChange={(event) => {
+                                            clearErrors("username");
+                                            setUsernameSuggestions([]);
+                                            field.onChange(normalizeUsername({ value: event.target.value }));
                                         }}
-                                        className="mt-px cursor-pointer rounded-full bg-auth-chip px-2.5 py-px text-xs leading-5 text-ink-digit">
-                                        {suggestion}
-                                    </button>
+                                    />
                                 );
-                            })}
-                        </div>
-                    )}
-                    <p className="mt-5 text-center text-sm leading-5 text-subtle">
+                            }}
+                        />
+                        {usernameError !== undefined && (
+                            <ErrorMessage
+                                id={USERNAME_ERROR_ID}
+                                message={usernameError}
+                            />
+                        )}
+                        {usernameSuggestions.length > 0 && (
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="text-xs leading-5 text-auth-chip-label">Try:</span>
+                                {usernameSuggestions.map((suggestion) => {
+                                    return (
+                                        <button
+                                            key={suggestion}
+                                            type="button"
+                                            onClick={() => {
+                                                chooseSuggestion({ suggestion });
+                                            }}
+                                            className="cursor-pointer rounded-full bg-auth-chip px-2.5 py-px text-xs leading-5 text-ink-digit">
+                                            {suggestion}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </div>
+                    <p className="text-center text-xs leading-auto text-subtle">
                         {PROFILE_URL_PREFIX}
                         {username === "" ? "username" : username}
                     </p>
@@ -222,8 +222,7 @@ export default function ProfileStep({ onCompleted }: { onCompleted: () => void }
                         appearance={getButtonAppearance()}
                         weight="normal"
                         disabled={isFormEmpty}
-                        isLoading={isSubmitting}
-                        className="mt-5">
+                        isLoading={isSubmitting}>
                         Continue
                     </PrimaryButton>
                 </form>

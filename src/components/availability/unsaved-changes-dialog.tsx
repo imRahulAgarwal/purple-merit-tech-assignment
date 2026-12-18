@@ -11,7 +11,7 @@ type UnsavedChangesDialogProps = {
     onStay: () => void;
 };
 
-// Copy for the two designed cases: leaving the page (B09) and switching to Pricing (B10).
+// Copy for the two designed cases: leaving the page and switching to Pricing.
 const DIALOG_COPY: Record<UnsavedChangesReason, { body: string; saveLabel: string; stayLabel: string }> = {
     leave: {
         body: "You changed your weekly hours. If you leave now, these changes won’t be saved.",

@@ -76,7 +76,7 @@ export default function WeeklyHoursCard({
     }
 
     return (
-        <section className="w-179 shrink-0 rounded-2xl border border-border px-6 pt-6.25 pb-6">
+        <section className="max-w-179 min-w-0 flex-1 rounded-2xl border border-border px-6 pt-6.25 pb-6">
             <h2 className="font-heading text-base leading-6 font-semibold text-ink-strong">Weekly hours</h2>
             <p className="mt-1 text-caption leading-4.5 text-muted">
                 Set when you’re free. Fans and brands book from these hours — you approve every request. Brand calls

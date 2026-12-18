@@ -92,7 +92,6 @@ export default function PhoneForm({ isHidden, defaultPhoneDigits, modeSwitch, on
                 <ErrorMessage
                     id={ERROR_ID}
                     message={errorMessage}
-                    className=""
                 />
             )}
             <PrimaryButton

@@ -78,57 +78,55 @@ export default function OtpStep({ phoneDigits, onBack, onVerified }: OtpStepProp
     return (
         <AuthCard
             size="auth"
-            className="p-12">
+            className="flex flex-col gap-6 p-6 sm:p-12">
             <BackButton onClick={onBack} />
-            <div className="flex flex-col gap-6">
-                <StepHeading
-                    id="auth-dialog-title"
-                    title="Enter verification code"
-                    description={
-                        <>
-                            We sent a 6-digit code to{" "}
-                            <span className="whitespace-nowrap">{formatPhoneWithCountryCode({ phoneDigits })}.</span>
-                        </>
-                    }
+            <StepHeading
+                id="auth-dialog-title"
+                title="Enter verification code"
+                description={
+                    <>
+                        We sent a 6-digit code to{" "}
+                        <span className="whitespace-nowrap">{formatPhoneWithCountryCode({ phoneDigits })}.</span>
+                    </>
+                }
+            />
+            <form
+                noValidate
+                onSubmit={submitCode}
+                className="flex flex-col gap-6">
+                <OtpInput
+                    digits={digits}
+                    hasError={hasError}
+                    describedBy={hasError ? ERROR_ID : undefined}
+                    onChange={changeDigits}
                 />
-                <form
-                    noValidate
-                    onSubmit={submitCode}
-                    className="flex flex-col gap-6">
-                    <OtpInput
-                        digits={digits}
-                        hasError={hasError}
-                        describedBy={hasError ? ERROR_ID : undefined}
-                        onChange={changeDigits}
+                {hasError && (
+                    <ErrorMessage
+                        id={ERROR_ID}
+                        message={AUTH_MESSAGES.otpMismatch}
                     />
-                    {hasError && (
-                        <ErrorMessage
-                            id={ERROR_ID}
-                            message={AUTH_MESSAGES.otpMismatch}
-                        />
+                )}
+                <p className="text-center text-sm leading-4 text-muted">
+                    Didn&apos;t get a code?{" "}
+                    {secondsLeft > 0 ? (
+                        <span className="font-medium text-ink">
+                            Resend in {formatCountdown({ seconds: secondsLeft })}
+                        </span>
+                    ) : (
+                        <button
+                            type="button"
+                            onClick={resendCode}
+                            className="cursor-pointer font-medium text-ink">
+                            Resend code
+                        </button>
                     )}
-                    <p className="text-center text-sm leading-5 text-muted">
-                        Didn&apos;t get a code?{" "}
-                        {secondsLeft > 0 ? (
-                            <span className="font-medium text-ink">
-                                Resend in {formatCountdown({ seconds: secondsLeft })}
-                            </span>
-                        ) : (
-                            <button
-                                type="button"
-                                onClick={resendCode}
-                                className="cursor-pointer font-medium text-ink">
-                                Resend code
-                            </button>
-                        )}
-                    </p>
-                    <PrimaryButton
-                        disabled={isCodeComplete === false}
-                        isLoading={isVerifying}>
-                        Verify
-                    </PrimaryButton>
-                </form>
-            </div>
+                </p>
+                <PrimaryButton
+                    disabled={isCodeComplete === false}
+                    isLoading={isVerifying}>
+                    Verify
+                </PrimaryButton>
+            </form>
         </AuthCard>
     );
 }

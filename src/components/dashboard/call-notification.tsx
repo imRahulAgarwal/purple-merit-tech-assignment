@@ -15,8 +15,8 @@ import { useMockNow } from "@/providers/mock-clock-provider";
 const MS_PER_MINUTE = 60_000;
 
 /*
- * Card at the top right of every dashboard page while a call is about to start (B13) or has
- * started (B14). Dismissing hides it for that state only, so the live card still shows later.
+ * Card at the top right of every dashboard page while a call is about to start or has
+ * started. Dismissing hides it for that state only, so the live card still shows later.
  * "Remind me in 5 min" hides it and brings it back 5 minutes later.
  */
 export default function CallNotification() {

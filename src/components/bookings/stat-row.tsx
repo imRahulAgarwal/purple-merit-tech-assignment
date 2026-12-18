@@ -5,7 +5,7 @@ import { BOOKING_STATS } from "@/data/bookings";
 // The stat cards use their own grey palette in the design (the "stat-" colours).
 export default function StatRow() {
     return (
-        <ul className="mt-6.75 grid w-273.25 grid-cols-4 gap-6.25">
+        <ul className="mt-6.75 grid w-full max-w-273.25 grid-cols-4 gap-6.25">
             {BOOKING_STATS.map((stat) => {
                 return (
                     <li

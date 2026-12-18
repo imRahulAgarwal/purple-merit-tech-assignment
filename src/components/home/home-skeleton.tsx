@@ -27,13 +27,13 @@ export default function HomeSkeleton() {
                         <div
                             key={index}
                             className="h-95 rounded-2xl border border-border p-5">
-                            <div className="h-2.5 w-80 rounded-full bg-border-warm" />
+                            <div className="h-2.5 w-80 max-w-full rounded-full bg-border-warm" />
                             <div className="mt-3 flex flex-col gap-3">
                                 {PANEL_LINE_WIDTHS.map((widthClassName, lineIndex) => {
                                     return (
                                         <div
                                             key={lineIndex}
-                                            className={`h-2.5 rounded-full bg-border ${widthClassName}`}
+                                            className={`h-2.5 max-w-full rounded-full bg-border ${widthClassName}`}
                                         />
                                     );
                                 })}

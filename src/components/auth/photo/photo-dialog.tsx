@@ -22,13 +22,13 @@ export default function PhotoDialog({ isOpen, titleId, title, description, onClo
             labelledBy={titleId}
             backdropClassName="backdrop:bg-white/15"
             layoutClassName="items-start pt-auth-top-photo pb-4">
-            <div className="w-full max-w-110 rounded-3xl bg-white p-6 font-sans shadow-auth-photo sm:p-8">
+            <div className="flex w-full max-w-110 flex-col gap-5 rounded-3xl bg-white p-6 font-sans shadow-auth-photo sm:p-8">
                 <h2
                     id={titleId}
-                    className="text-center text-title leading-7 font-bold text-ink">
+                    className="text-center text-title leading-auto font-bold text-ink">
                     {title}
                 </h2>
-                <p className="mt-4 text-center text-sm leading-auth-photo text-muted">{description}</p>
+                <p className="text-center text-caption leading-auto text-muted">{description}</p>
                 {children}
             </div>
         </AuthDialog>

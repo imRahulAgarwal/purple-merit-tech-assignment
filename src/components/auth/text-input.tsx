@@ -20,7 +20,7 @@ export default function TextInput({
     return (
         <input
             aria-invalid={hasError}
-            className={`h-14 w-full border bg-white px-4 text-base text-ink outline-none placeholder:leading-6 placeholder:text-subtle ${VARIANT_CLASS_NAMES[variant]} ${borderClassName} ${className}`}
+            className={`h-14 w-full border bg-white px-4 text-base leading-6 text-ink outline-none placeholder:leading-6 placeholder:text-subtle ${VARIANT_CLASS_NAMES[variant]} ${borderClassName} ${className}`}
             {...inputProps}
         />
     );

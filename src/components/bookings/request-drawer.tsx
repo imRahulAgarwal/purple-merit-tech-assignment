@@ -38,7 +38,7 @@ function DetailRow({ icon, label, value, note }: DetailRowProps) {
     );
 }
 
-// Details of one request (B16). Decline opens the decline modal on top; the parent closes both.
+// Details of one request. Decline opens the decline modal on top; the parent closes both.
 export default function RequestDrawer({ request, onClose, onAccept, onDecline }: RequestDrawerProps) {
     return (
         <Modal

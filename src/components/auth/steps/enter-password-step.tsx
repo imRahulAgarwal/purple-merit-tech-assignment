@@ -61,7 +61,7 @@ export default function EnterPasswordStep({
     return (
         <AuthCard
             size="auth"
-            className="p-6 sm:p-12">
+            className="flex flex-col gap-6 p-6 sm:p-12">
             <BackButton onClick={onBack} />
             <EmailPill
                 email={email}
@@ -75,44 +75,44 @@ export default function EnterPasswordStep({
             <form
                 noValidate
                 onSubmit={handleSubmit(submitPassword)}
-                className="mt-6">
-                <label
-                    htmlFor="enter-password"
-                    className="sr-only">
-                    Password
-                </label>
-                <PasswordInput
-                    id="enter-password"
-                    autoComplete="current-password"
-                    placeholder="Enter your password"
-                    data-autofocus
-                    hasError={hasError}
-                    aria-describedby={hasError ? ERROR_ID : undefined}
-                    {...register("password", {
-                        onChange: () => {
-                            clearErrors("password");
-                        },
-                    })}
-                />
-                {hasError && (
-                    <ErrorMessage
-                        id={ERROR_ID}
-                        message={AUTH_MESSAGES.incorrectPassword}
-                        className="mt-1.5"
+                className="flex flex-col gap-6">
+                <div className="flex flex-col gap-2">
+                    <label
+                        htmlFor="enter-password"
+                        className="sr-only">
+                        Password
+                    </label>
+                    <PasswordInput
+                        id="enter-password"
+                        autoComplete="current-password"
+                        placeholder="Enter your password"
+                        data-autofocus
+                        hasError={hasError}
+                        aria-describedby={hasError ? ERROR_ID : undefined}
+                        {...register("password", {
+                            onChange: () => {
+                                clearErrors("password");
+                            },
+                        })}
                     />
-                )}
-                <div className={`flex justify-end ${hasError ? "mt-1" : "mt-2"}`}>
-                    <button
-                        type="button"
-                        onClick={onForgotPassword}
-                        className="cursor-pointer text-base leading-6 font-semibold text-ink-strong">
-                        Forgot password?
-                    </button>
+                    {hasError && (
+                        <ErrorMessage
+                            id={ERROR_ID}
+                            message={AUTH_MESSAGES.incorrectPassword}
+                        />
+                    )}
+                    <div className="flex justify-end">
+                        <button
+                            type="button"
+                            onClick={onForgotPassword}
+                            className="cursor-pointer text-base leading-6 font-semibold text-ink-strong">
+                            Forgot password?
+                        </button>
+                    </div>
                 </div>
                 <PrimaryButton
                     disabled={password === ""}
-                    isLoading={isSubmitting}
-                    className="mt-6">
+                    isLoading={isSubmitting}>
                     Log In
                 </PrimaryButton>
             </form>

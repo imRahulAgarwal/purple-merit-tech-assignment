@@ -27,7 +27,7 @@ type Toast = {
 };
 
 /*
- * The set-up Bookings page (B15). Upcoming lists the calls left this week; the Next call card
+ * The set-up Bookings page. Upcoming lists the calls left this week; the Next call card
  * shows the earliest call that has not ended, so it moves on by itself after a call.
  */
 export default function BookingsDashboard() {
@@ -117,9 +117,9 @@ export default function BookingsDashboard() {
         <div className="pb-10">
             <BookingsHeader />
             <StatRow />
-            <hr className="mt-5.75 w-273.25 border-stat-border" />
+            <hr className="mt-5.75 w-full max-w-273.25 border-stat-border" />
             <div className="mt-8.25 flex items-start gap-6">
-                <div className="w-184 shrink-0">
+                <div className="max-w-184 min-w-0 flex-1">
                     <a
                         href="#"
                         className="ml-auto flex w-fit items-center gap-1.5 text-sm font-medium text-ink">

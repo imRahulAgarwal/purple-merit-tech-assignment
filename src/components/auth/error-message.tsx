@@ -3,7 +3,6 @@ import { TriangleAlert } from "lucide-react";
 type ErrorMessageProps = {
     id: string;
     message: string;
-    className?: string;
 };
 
 /*
@@ -11,15 +10,15 @@ type ErrorMessageProps = {
  * The longest message (weak password) fills the 464px column almost exactly, so on wider screens
  * it is kept on one line as in the design; on phones it wraps.
  */
-export default function ErrorMessage({ id, message, className = "" }: ErrorMessageProps) {
+export default function ErrorMessage({ id, message }: ErrorMessageProps) {
     return (
         <p
             id={id}
             role="alert"
-            className={`flex items-center gap-1.5 font-sans text-xs leading-5 text-auth-error sm:whitespace-nowrap ${className}`}>
+            className="flex items-center gap-1.5 font-sans text-xs leading-auto text-auth-error sm:whitespace-nowrap">
             <TriangleAlert
                 aria-hidden="true"
-                className="size-3.5 shrink-0 text-ink"
+                className="size-4 shrink-0 text-ink"
             />
             {message}
         </p>

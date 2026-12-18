@@ -3,7 +3,7 @@ type ButtonAppearance = "dark" | "accent" | "greyed";
 type PrimaryButtonProps = {
     type?: "button" | "submit";
     appearance?: ButtonAppearance;
-    weight?: "semibold" | "normal";
+    weight?: "semibold" | "medium" | "normal";
     disabled?: boolean;
     isLoading?: boolean;
     className?: string;
@@ -31,6 +31,12 @@ function getColorClassName({ appearance, disabled }: { appearance: ButtonAppeara
     return "cursor-pointer bg-ink-strong text-white";
 }
 
+const WEIGHT_CLASS_NAMES = {
+    semibold: "font-semibold",
+    medium: "font-medium",
+    normal: "font-normal",
+};
+
 /**
  * Full-width 48px button used on every step. No loading state is designed, so while a mock
  * request runs the button keeps its look and only stops accepting clicks.
@@ -46,7 +52,7 @@ export default function PrimaryButton({
     children,
 }: PrimaryButtonProps) {
     const colorClassName = getColorClassName({ appearance, disabled });
-    const weightClassName = weight === "semibold" ? "font-semibold" : "font-normal";
+    const weightClassName = WEIGHT_CLASS_NAMES[weight];
 
     return (
         <button
@@ -54,7 +60,7 @@ export default function PrimaryButton({
             disabled={disabled || appearance === "greyed"}
             aria-busy={isLoading}
             onClick={onClick}
-            className={`h-12 w-full rounded-lg text-base aria-busy:pointer-events-none ${colorClassName} ${weightClassName} ${className}`}>
+            className={`h-12 w-full rounded-lg text-base leading-6 aria-busy:pointer-events-none ${colorClassName} ${weightClassName} ${className}`}>
             {children}
         </button>
     );

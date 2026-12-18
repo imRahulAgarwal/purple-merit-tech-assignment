@@ -11,6 +11,7 @@ type PasswordInputProps = Omit<React.ComponentProps<"input">, "type"> & {
 
 export default function PasswordInput({ hasError = false, ...inputProps }: PasswordInputProps) {
     const [isVisible, setIsVisible] = useState(false);
+    // The design shows the open eye in both states; the crossed-out eye tells the user the password is visible.
     const ToggleIcon = isVisible ? EyeOff : Eye;
 
     function toggleVisibility() {

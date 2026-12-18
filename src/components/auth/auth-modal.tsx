@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useReducer } from "react";
 
 import AuthDialog from "@/components/auth/auth-dialog";
@@ -10,7 +11,6 @@ import IdentifyStep from "@/components/auth/steps/identify-step";
 import OtpStep from "@/components/auth/steps/otp-step";
 import ProfileStep from "@/components/auth/steps/profile-step";
 import ResetPasswordStep from "@/components/auth/steps/reset-password-step";
-import SignedInStep from "@/components/auth/steps/signed-in-step";
 import {
     authFlowReducer,
     INITIAL_AUTH_FLOW_STATE,
@@ -60,12 +60,11 @@ function getLayoutClassName({ state }: { state: AuthFlowState }) {
             return CARD_TOP_CLASS_NAMES.otp;
         case "profile":
             return CARD_TOP_CLASS_NAMES.profile;
-        case "signedIn":
-            return "items-center py-4";
     }
 }
 
 export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
+    const router = useRouter();
     const [state, dispatch] = useReducer(authFlowReducer, INITIAL_AUTH_FLOW_STATE);
     const isProfileStep = state.step === "profile";
 
@@ -76,6 +75,11 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
 
     function showStep({ step }: { step: AuthStep }) {
         dispatch({ type: "showStep", step });
+    }
+
+    // Every finished sign-in or sign-up lands on the website preview, as in the design.
+    function openYourWebsite() {
+        router.push("/your-website");
     }
 
     return (
@@ -91,6 +95,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                 <AuthStepContent
                     state={state}
                     onShowStep={showStep}
+                    onSignedIn={openYourWebsite}
                     onEmailChecked={({ email, hasAccount }) => {
                         dispatch({ type: "emailChecked", email, hasAccount });
                     }}
@@ -115,6 +120,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
 type AuthStepContentProps = {
     state: AuthFlowState;
     onShowStep: (options: { step: AuthStep }) => void;
+    onSignedIn: () => void;
     onEmailChecked: (result: { email: string; hasAccount: boolean }) => void;
     onOtpSent: (result: { phoneDigits: string }) => void;
     onIdentifyModeChange: (identifyMode: IdentifyMode) => void;
@@ -125,6 +131,7 @@ type AuthStepContentProps = {
 function AuthStepContent({
     state,
     onShowStep,
+    onSignedIn,
     onEmailChecked,
     onOtpSent,
     onIdentifyModeChange,
@@ -152,9 +159,7 @@ function AuthStepContent({
                     onForgotPassword={() => {
                         onShowStep({ step: "resetPassword" });
                     }}
-                    onSignedIn={() => {
-                        onShowStep({ step: "signedIn" });
-                    }}
+                    onSignedIn={onSignedIn}
                 />
             );
         case "createPassword":
@@ -196,19 +201,16 @@ function AuthStepContent({
                     phoneDigits={state.phoneDigits}
                     onBack={onBack}
                     onVerified={({ hasAccount }) => {
-                        onShowStep({ step: hasAccount ? "signedIn" : "profile" });
+                        if (hasAccount) {
+                            onSignedIn();
+                            return;
+                        }
+
+                        onShowStep({ step: "profile" });
                     }}
                 />
             );
         case "profile":
-            return (
-                <ProfileStep
-                    onCompleted={() => {
-                        onShowStep({ step: "signedIn" });
-                    }}
-                />
-            );
-        case "signedIn":
-            return <SignedInStep />;
+            return <ProfileStep onCompleted={onSignedIn} />;
     }
 }

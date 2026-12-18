@@ -18,7 +18,7 @@ export default function UploadFailedDialog({ isOpen, isRetrying, onCancel, onRet
             title="Upload failed"
             description="Check your connection and try again."
             onClose={onCancel}>
-            <div className="mt-5 flex aspect-square w-full flex-col items-center justify-center rounded-xl bg-auth-surface-warm">
+            <div className="flex aspect-square w-full flex-col items-center justify-center gap-4 rounded-xl bg-auth-surface-warm">
                 <div className="flex size-14 items-center justify-center rounded-full bg-white">
                     <TriangleAlert
                         aria-hidden="true"
@@ -26,18 +26,18 @@ export default function UploadFailedDialog({ isOpen, isRetrying, onCancel, onRet
                         strokeWidth={1.75}
                     />
                 </div>
-                <p className="mt-3 text-base font-medium text-ink">Upload failed</p>
+                <p className="text-sm leading-auto font-medium text-ink">Upload failed</p>
             </div>
-            <div className="mt-5 grid grid-cols-auth-photo-actions gap-3">
+            <div className="grid grid-cols-auth-photo-actions gap-3">
                 <button
                     type="button"
                     onClick={onCancel}
-                    className="h-12 cursor-pointer text-base text-muted">
+                    className="h-12 cursor-pointer text-sm leading-auto font-medium text-muted">
                     Cancel
                 </button>
                 <PrimaryButton
                     type="button"
-                    weight="normal"
+                    weight="medium"
                     isLoading={isRetrying}
                     onClick={onRetry}>
                     Try Again

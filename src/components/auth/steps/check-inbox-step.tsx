@@ -29,7 +29,7 @@ export default function CheckInboxStep({ email, onBack, onEditEmail, onBackToLog
     return (
         <AuthCard
             size="auth"
-            className="p-6 sm:p-12">
+            className="flex flex-col gap-6 p-6 sm:p-12">
             <BackButton onClick={onBack} />
             <EmailPill
                 email={email}
@@ -40,22 +40,23 @@ export default function CheckInboxStep({ email, onBack, onEditEmail, onBackToLog
                 title="Check your inbox"
                 description={`We've sent a password reset link to ${email}.`}
             />
-            <PrimaryButton
-                type="button"
-                onClick={onBackToLogIn}
-                className="mt-6">
-                Back to Log In
-            </PrimaryButton>
-            <p className="mt-5 text-sm leading-5 text-subtle">
-                Didn&apos;t get it?{" "}
-                <button
+            <div className="flex flex-col gap-5.5">
+                <PrimaryButton
                     type="button"
-                    disabled={isResending}
-                    onClick={resendLink}
-                    className="cursor-pointer disabled:cursor-wait">
-                    Resend link
-                </button>
-            </p>
+                    onClick={onBackToLogIn}>
+                    Back to Log In
+                </PrimaryButton>
+                <p className="text-caption leading-auto text-subtle">
+                    Didn&apos;t get it?{" "}
+                    <button
+                        type="button"
+                        disabled={isResending}
+                        onClick={resendLink}
+                        className="cursor-pointer disabled:cursor-wait">
+                        Resend link
+                    </button>
+                </p>
+            </div>
         </AuthCard>
     );
 }

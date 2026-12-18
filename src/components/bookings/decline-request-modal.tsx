@@ -146,7 +146,7 @@ function DeclineForm({ request, onCancel, onConfirm }: DeclineFormProps) {
     );
 }
 
-// B17. The reason, message and link choice are not sent anywhere: there is no backend.
+// Decline confirmation. The reason, message and link choice are not sent anywhere: there is no backend.
 export default function DeclineRequestModal({ request, onCancel, onConfirm }: DeclineRequestModalProps) {
     return (
         <Modal

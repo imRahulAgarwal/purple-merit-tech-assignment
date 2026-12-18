@@ -40,7 +40,7 @@ export default function CropPhotoDialog({ isOpen, imageSrc, isSaving, onCancel, 
             title="Crop your photo"
             description="For best results, use a PNG or JPG image at least 300 × 300px."
             onClose={onCancel}>
-            <div className="relative mt-5 aspect-square w-full overflow-hidden rounded-xl bg-ink-strong">
+            <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-ink-strong">
                 {imageSrc !== null && (
                     <Cropper
                         image={imageSrc}
@@ -67,7 +67,7 @@ export default function CropPhotoDialog({ isOpen, imageSrc, isSaving, onCancel, 
                     />
                 )}
             </div>
-            <div className="mt-4 flex h-5 items-center gap-3.5">
+            <div className="flex h-5 items-center gap-3.5">
                 <ImageIcon
                     aria-hidden="true"
                     className="size-3.5 shrink-0 text-ink"
@@ -89,11 +89,11 @@ export default function CropPhotoDialog({ isOpen, imageSrc, isSaving, onCancel, 
                     className="size-4 shrink-0 text-ink"
                 />
             </div>
-            <div className="mt-5 grid grid-cols-auth-photo-actions gap-3">
+            <div className="grid grid-cols-auth-photo-actions gap-3">
                 <button
                     type="button"
                     onClick={onCancel}
-                    className="h-12 cursor-pointer text-base text-muted">
+                    className="h-12 cursor-pointer text-sm leading-auto font-medium text-muted">
                     Cancel
                 </button>
                 <PrimaryButton

@@ -22,7 +22,7 @@ import { useNavigationGuard } from "@/providers/navigation-guard-provider";
 /*
  * The page edits a draft. "Save availability" is enabled only while the draft differs from the
  * saved copy in BookingsProvider. Leaving the page or switching to Pricing with unsaved changes
- * asks first (B09, B10).
+ * asks first.
  */
 export default function AvailabilityPage() {
     const { savedAvailability, saveAvailability } = useBookings();

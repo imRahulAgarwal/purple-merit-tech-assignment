@@ -13,7 +13,7 @@ export default function LandingHeader({ onOpenAuth }: { onOpenAuth: () => void }
             <nav
                 aria-label="Main"
                 className="hidden bg-white lg:block">
-                <ul className="flex gap-8 text-sm text-landing-text">
+                <ul className="flex gap-8 text-sm leading-auto text-landing-text">
                     {NAV_ITEMS.map((item) => {
                         return <li key={item}>{item}</li>;
                     })}
@@ -24,13 +24,13 @@ export default function LandingHeader({ onOpenAuth }: { onOpenAuth: () => void }
                 <button
                     type="button"
                     onClick={onOpenAuth}
-                    className="w-74.5 cursor-pointer text-right text-sm text-auth-sign-in">
+                    className="w-74.5 cursor-pointer text-right text-sm leading-auto text-auth-sign-in">
                     Sign In
                 </button>
                 <button
                     type="button"
                     onClick={onOpenAuth}
-                    className="flex h-8.25 cursor-pointer items-center justify-center rounded bg-landing-cta px-4 py-2 text-sm text-white">
+                    className="flex h-8.25 cursor-pointer items-center justify-center rounded bg-landing-cta px-4 py-2 text-sm leading-auto text-white">
                     Join as a Creator
                 </button>
             </div>

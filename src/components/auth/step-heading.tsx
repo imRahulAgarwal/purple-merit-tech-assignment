@@ -7,13 +7,13 @@ type StepHeadingProps = {
 // Left-aligned heading + description used on every step after the identify step.
 export default function StepHeading({ id, title, description }: StepHeadingProps) {
     return (
-        <div className="mt-6">
+        <div className="flex flex-col gap-1">
             <h2
                 id={id}
                 className="text-lg leading-7 font-medium text-ink">
                 {title}
             </h2>
-            <p className="mt-1 text-base leading-6 text-muted">{description}</p>
+            <p className="text-base leading-6 text-muted">{description}</p>
         </div>
     );
 }

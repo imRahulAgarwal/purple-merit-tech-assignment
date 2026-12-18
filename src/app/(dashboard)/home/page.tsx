@@ -6,6 +6,10 @@ export const metadata: Metadata = {
     title: "Home · Creators App",
 };
 
+/*
+ * In the design this page is shown with Bookings highlighted in the sidebar. It is not the Bookings
+ * page, so it lives at /home with Home highlighted. The skeleton is all the design provides.
+ */
 export default function HomePage() {
     return (
         <>
